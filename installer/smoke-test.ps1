@@ -89,28 +89,32 @@ Assert (-not $p.HasExited) "bản đầu vẫn chạy"
 $p.Refresh()
 Write-Host ("RAM (working set): {0:N0} MB" -f ($p.WorkingSet64 / 1MB))
 
-# Kéo viên thuốc vào sát mép trái rồi kéo về giữa
-function Drag($from, $to, $steps = 10) {
+# Kéo viên thuốc bằng chuột: vào sát mép trái, về giữa, giật nhanh rồi thả ngay
+function Drag($from, $to, $expected, $what, $steps = 10) {
     MoveTo $from 20
     [Win.Api]::mouse_event(2, 0, 0, 0, 0)
     1..$steps | ForEach-Object { [Win.Api]::SetCursorPos([int]($from + ($to - $from) * $_ / $steps), 20) | Out-Null; if ($steps -gt 1) { Start-Sleep -Milliseconds 40 } }
     [Win.Api]::mouse_event(4, 0, 0, 0, 0)
-    Start-Sleep 1
-    return (Get-Content "$data\settings.json" -Raw | ConvertFrom-Json).HorizontalOffset
+    # App ghi file rồi chờ đĩa ghi xong, máy build chậm có thể mất hơn một giây: chờ tới khi đúng, tối đa 5 giây
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    do {
+        Start-Sleep -Milliseconds 100
+        $offset = (Get-Content "$data\settings.json" -Raw -ErrorAction Ignore | ConvertFrom-Json).HorizontalOffset
+    } while ($offset -ne $expected -and $clock.ElapsedMilliseconds -lt 5000)
+    if ($offset -ne $expected) { Screenshot "that-keo-loi" }
+    Assert ($offset -eq $expected) "$what (cần $expected, được $offset, sau $($clock.ElapsedMilliseconds) ms)"
 }
 $edge = $center - 78 - 6   # nửa viên thuốc nhỏ nhất và khe hở ở mép
 Keys "{ESC}"; MoveTo $center 600   # mở lần hai ở trên đã bung bảng ra, thu gọn lại mới kéo được
-$offset = Drag $center 1
-Screenshot "that-keo-sat-goc"
-Assert ($offset -eq -$edge) "kéo được vào sát mép trái ($offset)"
-Assert (-not (IsFocused $p)) "kéo xong không tự mở ra"
-$offset = Drag 80 $center
-Assert ($offset -eq 0) "kéo về được chính giữa ($offset)"
-# Giật nhanh rồi thả ngay: phải dừng đúng chỗ thả chuột
+foreach ($i in 1..5) {
+    Drag $center 1 (-$edge) "lượt ${i}: kéo vào sát mép trái"
+    if ($i -eq 1) { Start-Sleep 1; Screenshot "that-keo-sat-goc" }
+    Assert (-not (IsFocused $p)) "kéo xong không tự mở ra"
+    Drag 80 $center 0 "lượt ${i}: kéo về chính giữa"
+}
 foreach ($i in 1..3) {
-    $go = Drag $center ($center + 200) 1
-    $back = Drag ($center + 200) $center 1
-    Assert ($go -eq 200 -and $back -eq 0) "giật nhanh lần $i dừng đúng chỗ ($go, $back)"
+    Drag $center ($center + 200) 200 "lượt ${i}: giật nhanh sang phải" 1
+    Drag ($center + 200) $center 0 "lượt ${i}: giật nhanh về giữa" 1
 }
 MoveTo $center 600
 
