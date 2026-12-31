@@ -90,10 +90,10 @@ $p.Refresh()
 Write-Host ("RAM (working set): {0:N0} MB" -f ($p.WorkingSet64 / 1MB))
 
 # Kéo viên thuốc vào sát mép trái rồi kéo về giữa
-function Drag($from, $to) {
+function Drag($from, $to, $steps = 10) {
     MoveTo $from 20
     [Win.Api]::mouse_event(2, 0, 0, 0, 0)
-    1..10 | ForEach-Object { [Win.Api]::SetCursorPos([int]($from + ($to - $from) * $_ / 10), 20) | Out-Null; Start-Sleep -Milliseconds 40 }
+    1..$steps | ForEach-Object { [Win.Api]::SetCursorPos([int]($from + ($to - $from) * $_ / $steps), 20) | Out-Null; if ($steps -gt 1) { Start-Sleep -Milliseconds 40 } }
     [Win.Api]::mouse_event(4, 0, 0, 0, 0)
     Start-Sleep 1
     return (Get-Content "$data\settings.json" -Raw | ConvertFrom-Json).HorizontalOffset
@@ -106,6 +106,12 @@ Assert ($offset -eq -$edge) "kéo được vào sát mép trái ($offset)"
 Assert (-not (IsFocused $p)) "kéo xong không tự mở ra"
 $offset = Drag 80 $center
 Assert ($offset -eq 0) "kéo về được chính giữa ($offset)"
+# Giật nhanh rồi thả ngay: phải dừng đúng chỗ thả chuột
+foreach ($i in 1..3) {
+    $go = Drag $center ($center + 200) 1
+    $back = Drag ($center + 200) $center 1
+    Assert ($go -eq 200 -and $back -eq 0) "giật nhanh lần $i dừng đúng chỗ ($go, $back)"
+}
 MoveTo $center 600
 
 # Cài đè khi đang chạy

@@ -212,14 +212,14 @@ public partial class IslandWindow : Window
     private void OnPress(object sender, MouseButtonEventArgs e)
     {
         if (_vm.State.Mode is not (IslandMode.Collapsed or IslandMode.Peek)) return;
-        _pressedX = PointToScreen(e.GetPosition(this)).X;
+        _pressedX = Native.MessageCursorX();
         Hot.CaptureMouse();
     }
 
     private void OnMove(object sender, MouseEventArgs e)
     {
         if (_pressedX is not { } start || _screen is not { } screen) return;
-        var x = PointToScreen(e.GetPosition(this)).X;
+        var x = Native.MessageCursorX(); // không dùng e.GetPosition: nó tính theo cửa sổ, mà cửa sổ đang dời
         if (!_moving)
         {
             if (Math.Abs(x - start) < 6 * screen.Scale) return;
@@ -233,6 +233,7 @@ public partial class IslandWindow : Window
 
     private void OnRelease(object sender, MouseButtonEventArgs e)
     {
+        OnMove(sender, e); // kéo nhanh thì lần di chuột cuối có thể chưa được báo, nên chốt theo vị trí lúc thả
         var clicked = _pressedX is not null && !_moving;
         Hot.ReleaseMouseCapture();
         if (clicked && _vm.State.Mode is (IslandMode.Collapsed or IslandMode.Peek)) Open();

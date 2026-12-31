@@ -44,6 +44,10 @@ internal static unsafe partial class Native
     [LibraryImport("user32")] public static partial int SetWindowPos(nint hwnd, nint after, int x, int y, int w, int h, uint flags);
     [LibraryImport("user32")] public static partial int GetWindowRect(nint hwnd, out PixelRect rect);
     [LibraryImport("user32")] public static partial nint GetForegroundWindow();
+    [LibraryImport("user32")] public static partial uint GetMessagePos();
+
+    /// <summary>Vị trí ngang của chuột trên màn hình (pixel) lúc xảy ra sự kiện đang xử lý; màn hình bên trái có số âm.</summary>
+    public static int MessageCursorX() => (short)(GetMessagePos() & 0xFFFF);
     [LibraryImport("user32")] public static partial int SetForegroundWindow(nint hwnd);
     [LibraryImport("user32")] public static partial int IsZoomed(nint hwnd);
     [LibraryImport("user32")] public static partial uint GetWindowThreadProcessId(nint hwnd, out uint processId);
