@@ -8,6 +8,7 @@ using System.Windows.Threading;
 using DynamicIsland.App.Services;
 using DynamicIsland.App.ViewModels;
 using Hardcodet.Wpf.TaskbarNotification;
+using Microsoft.Win32;
 
 namespace DynamicIsland.App;
 
@@ -33,6 +34,13 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += OnCrash;
         Lang.Use("vi");
+
+        // Người dùng tắt "Hiệu ứng trong suốt" trong Windows thì dùng nền đặc thay cho kính.
+        if (Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "EnableTransparency", 1) is 0)
+        {
+            Resources["Island"] = Resources["SolidIsland"];
+            Resources["Glass"] = Resources["Surface"];
+        }
 
         if (e.Args is ["--demo", var state, .. var rest]) { StartDemo(state, rest.FirstOrDefault() ?? "vi", rest.ElementAtOrDefault(1)); return; }
         if (e.Args is ["--quit"]) { QuitRunning(); Shutdown(); return; }

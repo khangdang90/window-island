@@ -25,6 +25,7 @@
     <Rectangle Height="8" VerticalAlignment="Top" Fill="#01000000" />
     <Border x:Name="Pill" CornerRadius="17" Margin="0,6,0,0" Background="{StaticResource Island}" BorderBrush="{StaticResource PillLine}" BorderThickness="1">
       <Grid ClipToBounds="True">
+        <Border x:Name="Dense" Background="{StaticResource Panel}" CornerRadius="{Binding CornerRadius, ElementName=Pill}" />
         <views:CollapsedView x:Name="Collapsed" />
         <views:PeekView x:Name="Peek" Width="438" HorizontalAlignment="Center" />
         <views:AlertView x:Name="Alert" Width="458" HorizontalAlignment="Center" />

@@ -380,6 +380,7 @@ public partial class IslandWindow : Window
         Morph(this, RadiusProperty, radius, animate);
 
         var mode = _vm.State.Mode;
+        Fade(Dense, mode != IslandMode.Collapsed, animate: false);
         Fade(Collapsed, mode == IslandMode.Collapsed, animate);
         Fade(Peek, mode == IslandMode.Peek, animate);
         Fade(Expanded, mode == IslandMode.Expanded, animate);

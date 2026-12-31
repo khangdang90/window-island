@@ -2,19 +2,26 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!-- Bảng màu "đại dương": nền đen ngả navy, điểm nhấn teal → xanh dương, màu ấm cho giờ và nhắc việc.
        Muốn đổi màu toàn app thì chỉ cần sửa ở đây; màu từng tab nằm trong MainViewModel. -->
-  <LinearGradientBrush x:Key="Island" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#04060B" /><GradientStop Color="#0B1526" Offset="1" /></LinearGradientBrush>
-  <LinearGradientBrush x:Key="PillLine" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#665EEAD4" /><GradientStop Color="#664C8DFF" Offset="1" /></LinearGradientBrush>
+  <!-- Kính: nền viên thuốc và thẻ trong mờ, viền sáng ở trên. Độ đục này giữ chữ tương phản từ 4,5:1 kể cả trên nền trắng.
+       SolidIsland và Surface là màu đặc, dùng thay khi Windows tắt "Hiệu ứng trong suốt" (xem App.OnStartup). -->
+  <LinearGradientBrush x:Key="Island" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#C82A3C5A" /><GradientStop Color="#C8081020" Offset="0.22" /><GradientStop Color="#C80C1930" Offset="1" /></LinearGradientBrush>
+  <!-- Phủ thêm lên viên thuốc khi nó mở ra (xem nhanh, nhắc việc, bảng lớn): nhiều chữ nên cần đục hơn để chữ phía sau không lẫn vào. -->
+  <LinearGradientBrush x:Key="Panel" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#A8182640" /><GradientStop Color="#A8070D18" Offset="0.22" /><GradientStop Color="#A80B1526" Offset="1" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Glass" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#99182740" /><GradientStop Color="#990D1626" Offset="1" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="SolidIsland" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#04060B" /><GradientStop Color="#0B1526" Offset="1" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="PillLine" StartPoint="0,0" EndPoint="0.25,1"><GradientStop Color="#C8FFFFFF" /><GradientStop Color="#40FFFFFF" Offset="0.45" /><GradientStop Color="#995EEAD4" Offset="1" /></LinearGradientBrush>
+  <LinearGradientBrush x:Key="CardLine" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50FFFFFF" /><GradientStop Color="#18FFFFFF" Offset="1" /></LinearGradientBrush>
   <LinearGradientBrush x:Key="Surface" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#141F33" /><GradientStop Color="#101829" Offset="1" /></LinearGradientBrush>
   <SolidColorBrush x:Key="Raised" Color="#22304A" />
   <SolidColorBrush x:Key="Pressed" Color="#2E3F5E" />
   <SolidColorBrush x:Key="Line" Color="#24FFFFFF" />
   <SolidColorBrush x:Key="Ink" Color="#04121F" />
   <SolidColorBrush x:Key="Text" Color="#F4F8FF" />
-  <SolidColorBrush x:Key="Muted" Color="#9DB0CE" />
-  <SolidColorBrush x:Key="Blue" Color="#5AA9FF" />
+  <SolidColorBrush x:Key="Muted" Color="#B3C3DD" />
+  <SolidColorBrush x:Key="Blue" Color="#7DBBFF" />
   <SolidColorBrush x:Key="Green" Color="#4FE3B0" />
   <SolidColorBrush x:Key="Orange" Color="#FFB457" />
-  <SolidColorBrush x:Key="Red" Color="#FF8080" />
+  <SolidColorBrush x:Key="Red" Color="#FF9C9C" />
   <LinearGradientBrush x:Key="Accent" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#5EEAD4" /><GradientStop Color="#4FB4FF" Offset="1" /></LinearGradientBrush>
   <LinearGradientBrush x:Key="Warm" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FFCB6B" /><GradientStop Color="#FF8A65" Offset="1" /></LinearGradientBrush>
   <LinearGradientBrush x:Key="Fresh" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#4FE3B0" /><GradientStop Color="#A3E96B" Offset="1" /></LinearGradientBrush>
@@ -48,9 +55,9 @@
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
   <Style x:Key="Card" TargetType="Border">
-    <Setter Property="Background" Value="{StaticResource Surface}" />
+    <Setter Property="Background" Value="{StaticResource Glass}" />
     <Setter Property="CornerRadius" Value="16" />
-    <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+    <Setter Property="BorderBrush" Value="{StaticResource CardLine}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Padding" Value="14" />
   </Style>
@@ -67,9 +74,13 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Button">
-          <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
-            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
-          </Border>
+          <Grid x:Name="Box">
+            <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+            </Border>
+            <!-- Viền sáng vẽ đè lên, không chiếm chỗ nên nút giữ nguyên bề rộng. -->
+            <Border BorderBrush="{StaticResource CardLine}" BorderThickness="1" CornerRadius="10" IsHitTestVisible="False" />
+          </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.82" /></Trigger>
             <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.62" /></Trigger>
