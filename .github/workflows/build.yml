@@ -1,0 +1,86 @@
+name: build
+on:
+  push:
+    paths: ["src/**", "tests/**", "installer/**", "store/**", "LICENSE", "THIRD-PARTY-NOTICES.txt", "*.props", "*.sln", ".github/workflows/build.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet test tests/DynamicIsland.Core.Tests -c Release
+      - run: dotnet publish src/DynamicIsland.App -c Release -r win-x64 --self-contained -p:DebugType=none -o publish
+      - name: Tạo bộ cài
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE) { exit 1 } }
+          & $iscc /Qp installer\setup.iss
+      - name: Gói Microsoft Store
+        shell: pwsh
+        run: ./store/build-msix.ps1
+      - name: Bản cũ giả để thử nút Cập nhật
+        run: dotnet publish src/DynamicIsland.App -c Release -r win-x64 --self-contained -p:DebugType=none -o publish-old -p:Version=0.9.0 -p:UpdateFeed=http://localhost:8123/latest.json -p:UpdateDownloads=http://localhost:8123/
+      - uses: actions/upload-artifact@v4
+        with: { name: WindowIsland-Setup, path: dist/WindowIsland-Setup.exe }
+      - uses: actions/upload-artifact@v4
+        with: { name: WindowIsland-Store, path: dist/WindowIsland-Store.msix }
+      - uses: actions/upload-artifact@v4
+        with: { name: publish-old, path: publish-old, retention-days: 1 }
+
+  # Mỗi phần thử chạy trên một máy riêng, cùng lúc, cho nhanh.
+  # Windows Server 2022 dùng nhân 20348, đời trước Windows 11 và không có font icon mới: gần với Windows 10 nhất có thể.
+  test:
+    needs: build
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: giao-dien, os: windows-latest, run: ./installer/smoke-test.ps1 -Part demo }
+          - { name: thao-tac, os: windows-latest, run: ./installer/smoke-test.ps1 -Part real }
+          - { name: giao-dien-win10, os: windows-2022, run: ./installer/smoke-test.ps1 -Part demo }
+          - { name: thao-tac-win10, os: windows-2022, run: ./installer/smoke-test.ps1 -Part real }
+          - { name: cap-nhat, os: windows-latest, run: ./installer/update-test.ps1 }
+          - { name: store, os: windows-latest, run: "./store/test-msix.ps1; ./store/pictures.ps1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: WindowIsland-*, path: dist, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        if: matrix.name == 'cap-nhat'
+        with: { name: publish-old, path: publish-old }
+      - shell: pwsh
+        run: ${{ matrix.run }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "anh-${{ matrix.name }}", path: dist/screenshots }
+
+  # Phát hành: đẩy lên main với số phiên bản chưa từng phát hành thì tạo bản mới trên trang Releases.
+  release:
+    needs: [build, test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: WindowIsland-Setup, path: dist }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
+          if gh release view "v$version" >/dev/null 2>&1; then echo "v$version đã phát hành"; exit 0; fi
+          mv dist/WindowIsland-Setup.exe "dist/WindowIsland-Setup-$version.exe"
+          gh release create "v$version" "dist/WindowIsland-Setup-$version.exe" --target "$GITHUB_SHA" --title "Window Island $version" --notes-file RELEASE-NOTES.md

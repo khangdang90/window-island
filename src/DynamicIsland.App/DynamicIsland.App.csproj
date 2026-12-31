@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22000.0</TargetFramework>
+    <!-- Chạy được từ Windows 10 1809. Nếu lỡ gọi API mới hơn, trình biên dịch sẽ báo lỗi CA1416. -->
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>DynamicIsland</AssemblyName>
+    <!-- Tên hiện trong Task Manager. -->
+    <AssemblyTitle>Window Island</AssemblyTitle>
+    <Product>Window Island</Product>
+    <RootNamespace>DynamicIsland.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="2.0.1" />
+    <ProjectReference Include="../DynamicIsland.Core/DynamicIsland.Core.csproj" />
+    <Resource Include="Assets/app.ico" />
+    <AssemblyMetadata Include="UpdateFeed" Value="$(UpdateFeed)" />
+    <AssemblyMetadata Include="UpdateDownloads" Value="$(UpdateDownloads)" />
+    <!-- Giấy phép MIT yêu cầu gửi kèm khi phân phối. -->
+    <None Include="../../LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

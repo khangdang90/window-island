@@ -1,0 +1,64 @@
+<UserControl x:Class="DynamicIsland.App.Views.ClockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="clr-namespace:DynamicIsland.App">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="270" /></Grid.ColumnDefinitions>
+    <Grid.Resources>
+      <Style x:Key="Big" TargetType="TextBlock"><Setter Property="FontSize" Value="26" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    </Grid.Resources>
+    <UniformGrid Rows="3" Margin="8,0,20,0">
+      <StackPanel VerticalAlignment="Center">
+        <DockPanel><TextBlock DockPanel.Dock="Right" Style="{StaticResource Small}" Text="{Binding LocalDate}" /><TextBlock Style="{StaticResource Small}"><Run Text="{DynamicResource S.LocalTime}" /> <Run Text="{Binding LocalZone, Mode=OneWay}" /></TextBlock></DockPanel>
+        <TextBlock Style="{StaticResource Big}" Text="{Binding LocalTime}" />
+      </StackPanel>
+      <StackPanel VerticalAlignment="Center">
+        <DockPanel><TextBlock DockPanel.Dock="Right" Style="{StaticResource Small}" Text="{Binding UtcDate}" /><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.UtcTime}" /></DockPanel>
+        <TextBlock Style="{StaticResource Big}" Text="{Binding UtcTime}" />
+      </StackPanel>
+      <StackPanel VerticalAlignment="Center">
+        <DockPanel><TextBlock DockPanel.Dock="Right" Style="{StaticResource Small}" Text="{Binding ShipDate}" /><TextBlock Style="{StaticResource Small}"><Run Text="{DynamicResource S.ShipTime}" /> <Run Text="{Binding ShipOffset, Mode=OneWay}" /></TextBlock></DockPanel>
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE710;" ToolTip="{DynamicResource S.Forward15}" Command="{Binding ShipLaterCommand}" />
+          <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE738;" ToolTip="{DynamicResource S.Back15}" Command="{Binding ShipEarlierCommand}" />
+          <TextBlock Style="{StaticResource Big}" Text="{Binding ShipTime}" Foreground="{StaticResource Orange}" />
+        </DockPanel>
+      </StackPanel>
+    </UniformGrid>
+    <Border Grid.Column="1" Style="{StaticResource Card}">
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="6,0,0,4">
+          <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE76C;" ToolTip="{DynamicResource S.NextMonth}" Command="{Binding NextMonthCommand}" />
+          <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE76B;" ToolTip="{DynamicResource S.PreviousMonth}" Command="{Binding PreviousMonthCommand}" />
+          <Button DockPanel.Dock="Right" Content="{DynamicResource S.Today}" Height="26" Padding="8,0" FontSize="12" Command="{Binding ThisMonthCommand}" />
+          <TextBlock Style="{StaticResource Heading}" Text="{Binding MonthTitle}" />
+        </DockPanel>
+        <UniformGrid DockPanel.Dock="Top" Columns="7" Margin="0,2">
+          <TextBlock Style="{StaticResource Small}" TextAlignment="Center" Text="Mon" /><TextBlock Style="{StaticResource Small}" TextAlignment="Center" Text="Tue" />
+          <TextBlock Style="{StaticResource Small}" TextAlignment="Center" Text="Wed" /><TextBlock Style="{StaticResource Small}" TextAlignment="Center" Text="Thu" />
+          <TextBlock Style="{StaticResource Small}" TextAlignment="Center" Text="Fri" /><TextBlock Style="{StaticResource Small}" TextAlignment="Center" Text="Sat" />
+          <TextBlock Style="{StaticResource Small}" TextAlignment="Center" Text="Sun" />
+        </UniformGrid>
+        <ItemsControl ItemsSource="{Binding Days}" Focusable="False">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="7" Rows="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid>
+                <Ellipse x:Name="Today" Width="28" Height="28" Fill="{StaticResource Warm}" Visibility="Collapsed" />
+                <TextBlock x:Name="Number" Text="{Binding Day}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Grid>
+              <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding InMonth}" Value="False"><Setter TargetName="Number" Property="Opacity" Value="0.35" /></DataTrigger>
+                <DataTrigger Binding="{Binding IsToday}" Value="True">
+                  <Setter TargetName="Today" Property="Visibility" Value="Visible" />
+                  <Setter TargetName="Number" Property="Foreground" Value="{StaticResource Ink}" />
+                  <Setter TargetName="Number" Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+              </DataTemplate.Triggers>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

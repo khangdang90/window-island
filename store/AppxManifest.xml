@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- build-msix.ps1 điền các chỗ $...$ từ identity.json và Directory.Build.props. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap7="http://schemas.microsoft.com/appx/manifest/uap/windows10/7"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap7 desktop rescap">
+  <Identity Name="$name$" Publisher="$publisher$" Version="$version$.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>$displayName$</DisplayName>
+    <PublisherDisplayName>$publisherDisplayName$</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="vi-vn" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="DynamicIsland.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="$displayName$" Description="Music, notes, clocks and reminders at the top of your screen"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150.png" Square44x44Logo="Assets\Square44.png" />
+      <Extensions>
+        <!-- TaskId trùng với tên trong StartupService.cs. Mặc định tắt, người dùng tự bật trong Cài đặt. -->
+        <desktop:Extension Category="windows.startupTask" Executable="DynamicIsland.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="DynamicIsland" Enabled="false" DisplayName="$displayName$" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <uap7:Capability Name="globalMediaControl" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

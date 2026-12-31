@@ -1,0 +1,46 @@
+<UserControl x:Class="DynamicIsland.App.Views.PeekView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:DynamicIsland.App.Views">
+  <Grid Margin="16,12,16,12">
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+
+    <Grid Height="56" Margin="0,2,0,10" Visibility="{Binding ShowMedia, Converter={StaticResource Show}}">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="56" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+      <Border CornerRadius="12" Background="{StaticResource Raised}">
+        <Grid>
+          <TextBlock Style="{StaticResource Icon}" FontSize="20" Text="&#xEC4F;" />
+          <Border CornerRadius="12"><Border.Background><ImageBrush ImageSource="{Binding Media.State.Cover}" Stretch="UniformToFill" /></Border.Background></Border>
+        </Grid>
+      </Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0">
+        <TextBlock Text="{Binding Media.State.Title}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+        <TextBlock Text="{Binding Media.State.Artist}" Style="{StaticResource Small}" Margin="0,2,0,0" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button Style="{StaticResource IconButton}" Width="36" Height="36" FontSize="16" Content="&#xE892;" ToolTip="{DynamicResource S.PreviousTrack}" Command="{Binding Media.PreviousCommand}" />
+        <Button Style="{StaticResource IconButton}" Width="40" Height="40" FontSize="22" Content="{Binding Media.ToggleIcon}" ToolTip="{Binding Media.ToggleName}" Command="{Binding Media.ToggleCommand}" />
+        <Button Style="{StaticResource IconButton}" Width="36" Height="36" FontSize="16" Content="&#xE893;" ToolTip="{DynamicResource S.NextTrack}" Command="{Binding Media.NextCommand}" />
+      </StackPanel>
+    </Grid>
+
+    <DockPanel Grid.Row="1">
+      <StackPanel DockPanel.Dock="Left" Margin="0,0,18,0" VerticalAlignment="Center">
+        <TextBlock Style="{StaticResource Small}" Text="LT" /><TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Clock.LocalShort}" />
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Left" Margin="0,0,18,0" VerticalAlignment="Center">
+        <TextBlock Style="{StaticResource Small}" Text="UTC" /><TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Clock.UtcShort}" />
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0" Visibility="{Binding Stats.HasBattery, Converter={StaticResource Show}}">
+        <TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Battery}" /><TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding Stats.BatteryText}" />
+      </StackPanel>
+      <views:NetworkView DockPanel.Dock="Right" Margin="12,0,0,0" Visibility="{Binding Settings.ShowNetwork, Converter={StaticResource Show}}" />
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Upcoming}" />
+        <TextBlock FontSize="13" Margin="0,3,0,0" Text="{Binding Alarms.NextText, TargetNullValue=''}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Orange}"
+                   Visibility="{Binding Alarms.HasUpcoming, Converter={StaticResource Show}}" />
+        <TextBlock FontSize="13" Margin="0,3,0,0" Text="{DynamicResource S.NoReminders}" Visibility="{Binding Alarms.HasUpcoming, Converter={StaticResource Hide}}" />
+      </StackPanel>
+    </DockPanel>
+  </Grid>
+</UserControl>

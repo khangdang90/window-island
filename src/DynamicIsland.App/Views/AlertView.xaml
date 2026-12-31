@@ -1,0 +1,17 @@
+<UserControl x:Class="DynamicIsland.App.Views.AlertView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="clr-namespace:DynamicIsland.App">
+  <Grid Margin="18,0,14,0" DataContext="{Binding Alarms}">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+    <TextBlock Style="{StaticResource Icon}" FontSize="24" Foreground="{StaticResource Orange}" Text="{Binding Ringing.Icon}" />
+    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0">
+      <TextBlock Text="{Binding Ringing.Text}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Ringing.Text}" />
+      <TextBlock Text="{Binding RingingDetail}" Style="{StaticResource Small}" Margin="0,2,0,0" />
+    </StackPanel>
+    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button Content="{DynamicResource S.Snooze}" Command="{Binding SnoozeCommand}" Margin="0,0,8,0" />
+      <Button Content="{DynamicResource S.Done}" Style="{StaticResource Primary}" Command="{Binding FinishCommand}" />
+    </StackPanel>
+  </Grid>
+</UserControl>
