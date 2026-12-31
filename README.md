@@ -1,4 +1,4 @@
-# Window Island 1.7.0
+# Window Island 1.7.1
 
 Viên thuốc nhỏ ở cạnh trên màn hình cho Windows 10/11: nhạc, ghi chú, đồng hồ LT/UTC/giờ tàu, hẹn giờ, thông số máy, khay file. Tác giả: KHANG DANG. ([English](README.en.md))
 
@@ -8,7 +8,7 @@ Viên thuốc nhỏ ở cạnh trên màn hình cho Windows 10/11: nhạc, ghi c
 
 ## Chạy
 
-Tải `WindowIsland-Setup-1.7.0.exe` ở trang **[Releases](../../releases/latest)** rồi mở. Chạy được trên Windows 10 (từ 1809) và Windows 11 bản 64-bit, không cần quyền admin, không cần cài thêm gì: .NET đã nằm sẵn trong bộ cài.
+Tải `WindowIsland-Setup-1.7.1.exe` ở trang **[Releases](../../releases/latest)** rồi mở. Chạy được trên Windows 10 (từ 1809) và Windows 11 bản 64-bit, không cần quyền admin, không cần cài thêm gì: .NET đã nằm sẵn trong bộ cài.
 
 Bộ cài chưa ký số nên Windows có thể hiện "Windows protected your PC": bấm **More info → Run anyway**.
 
@@ -27,7 +27,8 @@ Thoát: chuột phải vào icon ở khay hệ thống, chọn **Thoát**.
 | Bật / tắt tốc độ mạng, nhạc, nhớ clipboard | Tab **Cài đặt** |
 | Đổi ngôn ngữ | Tab **Cài đặt**, bấm `Tiếng Việt` / `English` |
 | Tự chạy khi bật máy | Tab **Cài đặt**, bật **Khởi động cùng Windows** |
-| Đổi màn hình, dịch trái / phải | Tab **Cài đặt**, **Hiện trên** và **Vị trí ngang** |
+| Dời sang trái / phải, vào sát góc | Giữ chuột trái vào viên thuốc rồi kéo, hoặc tab **Cài đặt**, **Vị trí ngang** |
+| Đổi màn hình | Tab **Cài đặt**, **Hiện trên** |
 | Ẩn tạm | Chuột phải vào icon ở khay hệ thống, chọn **Ẩn island** |
 
 Tốc độ mạng tính bằng byte: 1 MB/s = 8 Mbps của gói cước. Island tự ẩn khi có app toàn màn hình, nhưng vẫn hiện khi đến giờ nhắc.
@@ -52,7 +53,7 @@ Xem thêm: [Chính sách riêng tư](PRIVACY.md).
 ## Giới hạn
 
 - Chỉ hiện nhạc của những app có báo cho Windows biết đang phát gì.
-- Island nằm đè lên cạnh trên nên có thể che một phần app đang phóng to; dịch trái / phải trong Cài đặt.
+- Island nằm đè lên cạnh trên nên có thể che một phần app đang phóng to; kéo nó sang trái / phải để tránh.
 - Đã thử tự động trên Windows Server 2025 và 2022. Windows 10 bản thường: chưa kiểm chứng.
 
 ## Build lại

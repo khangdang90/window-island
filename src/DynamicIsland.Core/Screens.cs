@@ -25,6 +25,25 @@ public static class ScreenLayout
         return new PixelRect(left, area.Top, left + w, area.Top + h);
     }
 
+    /// <summary>Khe hở giữa viên thuốc và mép bên màn hình, bằng khe hở phía trên.</summary>
+    private const double EdgeGap = 6;
+
+    /// <summary>Độ lệch lớn nhất để viên thuốc rộng <paramref name="pillWidth"/> nằm sát mép màn hình.</summary>
+    public static double MaxOffset(PixelRect area, double scale, double pillWidth) =>
+        Math.Max(0, (area.Width / scale - pillWidth) / 2 - EdgeGap);
+
+    /// <summary>
+    /// Khi cửa sổ đã chạm mép mà độ lệch vẫn còn, viên thuốc trượt tiếp bên trong cửa sổ một đoạn này.
+    /// Viên thuốc càng rộng thì trượt càng ít, nên mở ra vẫn nằm trong màn hình.
+    /// </summary>
+    public static double PillShift(PixelRect area, double scale, double windowWidth, double pillWidth, double offset)
+    {
+        var room = Math.Max(0, (area.Width / scale - windowWidth) / 2);
+        var limit = Math.Max(0, (windowWidth - pillWidth) / 2 - EdgeGap);
+        var shift = Math.Clamp(offset - Math.Clamp(offset, -room, room), -limit, limit);
+        return Math.Round(shift * scale) / scale; // tròn pixel để chữ không bị nhòe
+    }
+
     /// <summary>
     /// Cửa sổ phóng to (maximized) có thanh tiêu đề không tính là toàn màn hình, dù khi taskbar tự ẩn
     /// nó cũng phủ kín màn hình.

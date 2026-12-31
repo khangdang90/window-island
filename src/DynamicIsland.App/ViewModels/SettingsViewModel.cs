@@ -130,14 +130,21 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private void Move(int by)
     {
-        // Giới hạn theo màn hình thật để không phải bấm bù khi đã chạm mép.
-        var screen = IslandWindow.TargetScreen(_data.Settings);
-        var limit = screen is null ? 0 : Math.Max(0, (int)((screen.Work.Width / screen.Scale - IslandWindow.WindowWidth) / 2));
-        _data.Settings.HorizontalOffset = Math.Clamp(_data.Settings.HorizontalOffset + by, -limit, limit);
+        MoveTo(_data.Settings.HorizontalOffset + by);
         SavePlacement();
     }
 
-    private void SavePlacement()
+    /// <summary>Dời viên thuốc nhưng chưa lưu, để gọi liên tục trong lúc kéo chuột.</summary>
+    public void MoveTo(double offset)
+    {
+        // Giới hạn theo màn hình thật để không phải bấm bù khi đã chạm mép.
+        var screen = IslandWindow.TargetScreen(_data.Settings);
+        var limit = screen is null ? 0 : (int)ScreenLayout.MaxOffset(screen.Work, screen.Scale, IslandWindow.MinPillWidth);
+        _data.Settings.HorizontalOffset = (int)Math.Clamp(offset, -limit, limit);
+        PlacementChanged?.Invoke();
+    }
+
+    public void SavePlacement()
     {
         _data.SaveSettings();
         Refresh();

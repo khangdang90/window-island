@@ -18,7 +18,7 @@ namespace DynamicIsland.App;
 /// </summary>
 public partial class IslandWindow : Window
 {
-    public const double WindowWidth = 640, WindowHeight = 440;
+    public const double WindowWidth = 640, WindowHeight = 440, MinPillWidth = 24 + 132;
 
     private static readonly DependencyProperty RadiusProperty = DependencyProperty.Register(
         "Radius", typeof(double), typeof(IslandWindow),
@@ -32,7 +32,10 @@ public partial class IslandWindow : Window
     private nint _hwnd, _previousWindow;
     private HotkeyService? _hotkey;
     private ClipboardService? _clipboard;
+    private Native.Screen? _screen;
     private bool _hiddenByUser, _covered, _hoverTarget;
+    private double? _pressedX; // vị trí chuột lúc nhấn xuống, theo pixel màn hình
+    private bool _moving;
     private long _lastTouched;
 
     public IslandWindow(MainViewModel vm, AppData data)
@@ -53,6 +56,7 @@ public partial class IslandWindow : Window
         vm.Settings.PlacementChanged += Place;
         vm.Settings.HideRequested += () => SetHidden(true);
 
+        Pill.SizeChanged += (_, _) => ShiftPill();
         _hover.Tick += (_, _) => { _hover.Stop(); _vm.State.SetHover(_hoverTarget); };
         _tick.Tick += (_, _) => OnTick();
         ApplyMode(animate: false);
@@ -197,15 +201,49 @@ public partial class IslandWindow : Window
 
     private void ScheduleHover(bool target, int delay)
     {
+        if (_moving) return;
         _hoverTarget = target;
         _hover.Stop();
         _hover.Interval = TimeSpan.FromMilliseconds(delay);
         _hover.Start();
     }
 
-    private void OnClick(object sender, MouseButtonEventArgs e)
+    // Bấm rồi thả tại chỗ thì mở; giữ và kéo ngang thì dời viên thuốc dọc cạnh trên.
+    private void OnPress(object sender, MouseButtonEventArgs e)
     {
-        if (_vm.State.Mode is IslandMode.Collapsed or IslandMode.Peek) Open();
+        if (_vm.State.Mode is not (IslandMode.Collapsed or IslandMode.Peek)) return;
+        _pressedX = PointToScreen(e.GetPosition(this)).X;
+        Hot.CaptureMouse();
+    }
+
+    private void OnMove(object sender, MouseEventArgs e)
+    {
+        if (_pressedX is not { } start || _screen is not { } screen) return;
+        var x = PointToScreen(e.GetPosition(this)).X;
+        if (!_moving)
+        {
+            if (Math.Abs(x - start) < 6 * screen.Scale) return;
+            _moving = true;
+            _hover.Stop();
+            _vm.State.SetHover(false); // kéo ở dạng thu gọn thì mới vào được sát góc
+        }
+        var offset = (x - (screen.Work.Left + screen.Work.Right) / 2.0) / screen.Scale;
+        _vm.Settings.MoveTo(Math.Abs(offset) < 12 ? 0 : offset); // gần giữa thì hút vào chính giữa
+    }
+
+    private void OnRelease(object sender, MouseButtonEventArgs e)
+    {
+        var clicked = _pressedX is not null && !_moving;
+        Hot.ReleaseMouseCapture();
+        if (clicked && _vm.State.Mode is (IslandMode.Collapsed or IslandMode.Peek)) Open();
+    }
+
+    private void OnReleased(object sender, MouseEventArgs e)
+    {
+        _pressedX = null;
+        if (!_moving) return;
+        _moving = false;
+        _vm.Settings.SavePlacement();
     }
 
     private void OnDrag(object sender, DragEventArgs e)
@@ -298,10 +336,19 @@ public partial class IslandWindow : Window
     private void Place()
     {
         if (_hwnd == 0 || TargetScreen(_data.Settings) is not { } screen) return;
+        _screen = screen;
+        ShiftPill();
         var target = ScreenLayout.Place(screen.Work, screen.Scale, WindowWidth, WindowHeight, _data.Settings.HorizontalOffset);
         Native.GetWindowRect(_hwnd, out var current);
         if (current != target)
             Native.SetWindowPos(_hwnd, 0, target.Left, target.Top, target.Width, target.Height, Native.SWP_NOZORDER | Native.SWP_NOACTIVATE);
+    }
+
+    /// <summary>Đẩy viên thuốc sát mép màn hình; gọi lại mỗi khi nó co giãn để mép đó đứng yên.</summary>
+    private void ShiftPill()
+    {
+        if (_screen is { } screen)
+            Shift.X = ScreenLayout.PillShift(screen.Work, screen.Scale, WindowWidth, Pill.ActualWidth, _data.Settings.HorizontalOffset);
     }
 
     private void OnContentChanged(object? sender, PropertyChangedEventArgs e)
@@ -318,7 +365,7 @@ public partial class IslandWindow : Window
     };
 
     /// <summary>Tổng bề rộng các cột đang hiện trong CollapsedView.xaml, cộng viền và lề.</summary>
-    private double CollapsedWidth() => 24 + 132
+    private double CollapsedWidth() => MinPillWidth
         + (_vm.ShowMedia ? 60 : 0)
         + (_vm.Alarms.HasCountdown ? 60 : 0)
         + (_vm.Settings.ShowNetwork ? 78 : 0);

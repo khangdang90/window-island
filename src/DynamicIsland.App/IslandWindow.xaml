@@ -18,8 +18,9 @@
   </Window.Resources>
 
   <Grid x:Name="Hot" HorizontalAlignment="Center" VerticalAlignment="Top" AllowDrop="True"
-        MouseEnter="OnPointerEnter" MouseLeave="OnPointerLeave" MouseLeftButtonUp="OnClick"
+        MouseEnter="OnPointerEnter" MouseLeave="OnPointerLeave" MouseLeftButtonDown="OnPress" MouseMove="OnMove" MouseLeftButtonUp="OnRelease" LostMouseCapture="OnReleased"
         PreviewDragEnter="OnDrag" PreviewDragOver="OnDrag" PreviewDrop="OnDrop">
+    <Grid.RenderTransform><TranslateTransform x:Name="Shift" /></Grid.RenderTransform>
     <!-- Gần như vô hình: để chuột chạm sát mép trên màn hình vẫn tính là đang chỉ vào island. -->
     <Rectangle Height="8" VerticalAlignment="Top" Fill="#01000000" />
     <Border x:Name="Pill" CornerRadius="17" Margin="0,6,0,0" Background="{StaticResource Island}" BorderBrush="{StaticResource PillLine}" BorderThickness="1">

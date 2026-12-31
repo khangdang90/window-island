@@ -238,6 +238,30 @@ public class ScreenTests
         Assert.Equal(1920, ScreenLayout.Place(Monitor, 1, 640, 440, -99999).Left);
     }
 
+    [Theory]
+    [InlineData(1, 156)]
+    [InlineData(1.25, 354)]
+    [InlineData(1.5, 600)]
+    public void Pill_reaches_both_edges_but_stays_on_screen(double scale, double pill)
+    {
+        var offset = ScreenLayout.MaxOffset(Monitor, scale, 156);
+        foreach (var side in new[] { -1, 1 })
+        {
+            var window = ScreenLayout.Place(Monitor, scale, 640, 440, side * offset);
+            var shift = ScreenLayout.PillShift(Monitor, scale, 640, pill, side * offset);
+            var center = (window.Left + window.Right) / 2.0 + shift * scale;
+            var gap = side > 0 ? Monitor.Right - center - pill * scale / 2 : center - pill * scale / 2 - Monitor.Left;
+            Assert.InRange(gap, 6 * scale - 1, 6 * scale + 1);
+        }
+    }
+
+    [Fact]
+    public void Pill_stays_centered_in_window_until_window_hits_edge()
+    {
+        Assert.Equal(0, ScreenLayout.PillShift(Monitor, 1, 640, 156, 640));
+        Assert.Equal(40, ScreenLayout.PillShift(Monitor, 1, 640, 156, 680));
+    }
+
     [Fact]
     public void Detects_fullscreen()
     {

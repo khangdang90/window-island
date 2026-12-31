@@ -89,6 +89,25 @@ Assert (-not $p.HasExited) "bản đầu vẫn chạy"
 $p.Refresh()
 Write-Host ("RAM (working set): {0:N0} MB" -f ($p.WorkingSet64 / 1MB))
 
+# Kéo viên thuốc vào sát mép trái rồi kéo về giữa
+function Drag($from, $to) {
+    MoveTo $from 20
+    [Win.Api]::mouse_event(2, 0, 0, 0, 0)
+    1..10 | ForEach-Object { [Win.Api]::SetCursorPos([int]($from + ($to - $from) * $_ / 10), 20) | Out-Null; Start-Sleep -Milliseconds 40 }
+    [Win.Api]::mouse_event(4, 0, 0, 0, 0)
+    Start-Sleep 1
+    return (Get-Content "$data\settings.json" -Raw | ConvertFrom-Json).HorizontalOffset
+}
+$edge = $center - 78 - 6   # nửa viên thuốc nhỏ nhất và khe hở ở mép
+Keys "{ESC}"; MoveTo $center 600   # mở lần hai ở trên đã bung bảng ra, thu gọn lại mới kéo được
+$offset = Drag $center 1
+Screenshot "that-keo-sat-goc"
+Assert ($offset -eq -$edge) "kéo được vào sát mép trái ($offset)"
+Assert (-not (IsFocused $p)) "kéo xong không tự mở ra"
+$offset = Drag 80 $center
+Assert ($offset -eq 0) "kéo về được chính giữa ($offset)"
+MoveTo $center 600
+
 # Cài đè khi đang chạy
 Assert ((RunAndWait (Resolve-Path $Setup) "/VERYSILENT /SUPPRESSMSGBOXES" 180) -eq 0) "cài đè khi app đang chạy"
 Assert $p.HasExited "bản cũ đã tự đóng"
