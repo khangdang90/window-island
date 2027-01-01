@@ -10,7 +10,7 @@
     </Style>
   </UserControl.Resources>
   <StackPanel>
-    <DockPanel><TextBlock Text="↓" Foreground="{StaticResource Green}" FontWeight="Bold" /><TextBlock Text="{Binding Stats.Down}" TextAlignment="Right" /></DockPanel>
     <DockPanel><TextBlock Text="↑" Foreground="{StaticResource Blue}" FontWeight="Bold" /><TextBlock Text="{Binding Stats.Up}" TextAlignment="Right" /></DockPanel>
+    <DockPanel><TextBlock Text="↓" Foreground="{StaticResource Green}" FontWeight="Bold" /><TextBlock Text="{Binding Stats.Down}" TextAlignment="Right" /></DockPanel>
   </StackPanel>
 </UserControl>

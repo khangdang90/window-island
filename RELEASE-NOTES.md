@@ -1,15 +1,17 @@
-**Windows 10 (1809+) and Windows 11, 64-bit.** Download `WindowIsland-Setup-1.8.0.exe` below and run it. No admin rights needed.
+**Windows 10 (1809+) and Windows 11, 64-bit.** Download `WindowIsland-Setup-1.8.1.exe` below and run it. No admin rights needed.
 
 The installer is not code-signed, so Windows may show "Windows protected your PC": choose **More info → Run anyway**.
 
 New in this version
-- New glass look: a see-through pill with a bright rim. Opened panels are denser so text stays easy to read.
-- If "Transparency effects" is off in Windows, the island uses a solid background (restart the app after changing it).
+- Left, Center and Right buttons in Settings move the island straight to an edge or back to the middle.
+- The calendar shows Vietnamese lunar dates. Hover over a day for the full lunar date.
+- Download speed is now below upload speed.
 
 ---
 
-Tải `WindowIsland-Setup-1.8.0.exe` bên dưới rồi chạy, không cần quyền admin. Nếu Windows cảnh báo, bấm **More info → Run anyway**.
+Tải `WindowIsland-Setup-1.8.1.exe` bên dưới rồi chạy, không cần quyền admin. Nếu Windows cảnh báo, bấm **More info → Run anyway**.
 
 Mới trong bản này
-- Giao diện kính: viên thuốc trong mờ, viền sáng. Khi mở ra, nền đục hơn để chữ vẫn dễ đọc.
-- Nếu Windows tắt "Hiệu ứng trong suốt", island dùng nền đặc (đổi xong thì mở lại app).
+- Cài đặt có nút Trái, Giữa, Phải để đưa island thẳng vào mép hoặc về giữa.
+- Lịch có thêm ngày âm Việt Nam. Rê chuột vào một ngày để xem đủ ngày, tháng, năm âm.
+- Tốc độ tải xuống nằm dưới tốc độ tải lên.

@@ -43,16 +43,30 @@
           <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="7" Rows="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate>
-              <Grid>
+              <Grid Background="Transparent">
+                <Grid.ToolTip>
+                  <TextBlock>
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Tag" Value="{DynamicResource S.Lunar}" />
+                        <Style.Triggers><DataTrigger Binding="{Binding Lunar.IsLeap}" Value="True"><Setter Property="Tag" Value="{DynamicResource S.LunarLeap}" /></DataTrigger></Style.Triggers>
+                      </Style>
+                    </TextBlock.Style><Run Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=TextBlock}, Mode=OneWay}" /> <Run Text="{Binding LunarFull, Mode=OneWay}" /></TextBlock>
+                </Grid.ToolTip>
                 <Ellipse x:Name="Today" Width="28" Height="28" Fill="{StaticResource Warm}" Visibility="Collapsed" />
-                <TextBlock x:Name="Number" Text="{Binding Day}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <StackPanel x:Name="Number" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Day}" TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight" />
+                  <TextBlock x:Name="Lunar" Text="{Binding LunarShort}" TextAlignment="Center" FontSize="9" LineHeight="10" LineStackingStrategy="BlockLineHeight" Foreground="{StaticResource Muted}" />
+                </StackPanel>
               </Grid>
               <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding InMonth}" Value="False"><Setter TargetName="Number" Property="Opacity" Value="0.35" /></DataTrigger>
+                <DataTrigger Binding="{Binding Lunar.Day}" Value="1"><Setter TargetName="Lunar" Property="Foreground" Value="{StaticResource Orange}" /></DataTrigger>
                 <DataTrigger Binding="{Binding IsToday}" Value="True">
                   <Setter TargetName="Today" Property="Visibility" Value="Visible" />
-                  <Setter TargetName="Number" Property="Foreground" Value="{StaticResource Ink}" />
-                  <Setter TargetName="Number" Property="FontWeight" Value="Bold" />
+                  <Setter TargetName="Number" Property="TextElement.Foreground" Value="{StaticResource Ink}" />
+                  <Setter TargetName="Number" Property="TextElement.FontWeight" Value="Bold" />
+                  <Setter TargetName="Lunar" Property="Foreground" Value="{StaticResource Ink}" />
                 </DataTrigger>
               </DataTemplate.Triggers>
             </DataTemplate>

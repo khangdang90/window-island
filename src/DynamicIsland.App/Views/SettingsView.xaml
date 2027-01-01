@@ -84,6 +84,9 @@
           <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE76C;" ToolTip="{DynamicResource S.MoveRight}" Command="{Binding MoveRightCommand}" />
           <TextBlock DockPanel.Dock="Right" Text="{Binding OffsetText}" Width="80" TextAlignment="Center" VerticalAlignment="Center" />
           <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE76B;" ToolTip="{DynamicResource S.MoveLeft}" Command="{Binding MoveLeftCommand}" />
+          <Button DockPanel.Dock="Right" Content="{DynamicResource S.Right}" ToolTip="{DynamicResource S.SnapRight}" Command="{Binding SnapRightCommand}" Margin="0,0,8,0" />
+          <Button DockPanel.Dock="Right" Content="{DynamicResource S.Center}" ToolTip="{DynamicResource S.SnapCenter}" Command="{Binding SnapCenterCommand}" Margin="0,0,6,0" />
+          <Button DockPanel.Dock="Right" Content="{DynamicResource S.Left}" ToolTip="{DynamicResource S.SnapLeft}" Command="{Binding SnapLeftCommand}" Margin="0,0,6,0" />
           <TextBlock Style="{StaticResource Label}" Text="{DynamicResource S.Position}" />
         </DockPanel>
         <DockPanel Style="{StaticResource Row}">

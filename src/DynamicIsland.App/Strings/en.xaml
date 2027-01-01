@@ -33,6 +33,12 @@
   <s:String x:Key="S.MoveRight">Move right</s:String>
   <s:String x:Key="S.MoveLeft">Move left</s:String>
   <s:String x:Key="S.Position">Horizontal position</s:String>
+  <s:String x:Key="S.Left">Left</s:String>
+  <s:String x:Key="S.Center">Center</s:String>
+  <s:String x:Key="S.Right">Right</s:String>
+  <s:String x:Key="S.SnapLeft">Snap to left edge</s:String>
+  <s:String x:Key="S.SnapCenter">Snap to center</s:String>
+  <s:String x:Key="S.SnapRight">Snap to right edge</s:String>
   <s:String x:Key="S.HotkeyName">Shortcut to open the island</s:String>
   <s:String x:Key="S.HotkeyHint">Click here, then press a new shortcut (with Ctrl, Alt or Win)</s:String>
   <s:String x:Key="S.Hotkey">Open/close shortcut</s:String>
@@ -67,6 +73,8 @@
   <s:String x:Key="S.NextMonth">Next month</s:String>
   <s:String x:Key="S.PreviousMonth">Previous month</s:String>
   <s:String x:Key="S.Today">Today</s:String>
+  <s:String x:Key="S.Lunar">Lunar date</s:String>
+  <s:String x:Key="S.LunarLeap">Lunar date (leap month)</s:String>
   <s:String x:Key="S.Network">Network</s:String>
   <s:String x:Key="S.Download">Download</s:String>
   <s:String x:Key="S.Upload">Upload</s:String>

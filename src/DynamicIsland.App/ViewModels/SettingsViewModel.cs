@@ -128,6 +128,17 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand] private void MoveLeft() => Move(-OffsetStep);
     [RelayCommand] private void MoveRight() => Move(OffsetStep);
 
+    /// <summary>Đưa thẳng về mép trái, chính giữa hoặc mép phải; MoveTo tự cắt về đúng mép màn hình.</summary>
+    [RelayCommand] private void SnapLeft() => Snap(int.MinValue);
+    [RelayCommand] private void SnapCenter() => Snap(0);
+    [RelayCommand] private void SnapRight() => Snap(int.MaxValue);
+
+    private void Snap(int offset)
+    {
+        MoveTo(offset);
+        SavePlacement();
+    }
+
     private void Move(int by)
     {
         MoveTo(_data.Settings.HorizontalOffset + by);

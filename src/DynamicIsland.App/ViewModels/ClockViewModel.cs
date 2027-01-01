@@ -6,7 +6,12 @@ using DynamicIsland.Core;
 
 namespace DynamicIsland.App.ViewModels;
 
-public sealed record DayCell(int Day, bool InMonth, bool IsToday);
+public sealed record DayCell(int Day, bool InMonth, bool IsToday, LunarDate Lunar)
+{
+    /// <summary>Mùng 1 ghi kèm tháng ("1/12") để biết đang ở tháng âm nào.</summary>
+    public string LunarShort => Lunar.Day == 1 ? $"1/{Lunar.Month}" : $"{Lunar.Day}";
+    public string LunarFull => $"{Lunar.Day}/{Lunar.Month}/{Lunar.Year}";
+}
 
 public sealed partial class ClockViewModel : ObservableObject
 {
@@ -71,6 +76,6 @@ public sealed partial class ClockViewModel : ObservableObject
         _month = new DateOnly(day.Year, day.Month, 1);
         MonthTitle = _month.ToString("MMM yyyy", CultureInfo.InvariantCulture);
         Days = [.. MonthGrid.Days(_month.Year, _month.Month)
-            .Select(d => new DayCell(d.Day, d.Month == _month.Month, d == _today))];
+            .Select(d => new DayCell(d.Day, d.Month == _month.Month, d == _today, LunarCalendar.From(d)))];
     }
 }

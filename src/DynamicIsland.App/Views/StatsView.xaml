@@ -23,8 +23,8 @@
     </StackPanel></Border>
     <Border><StackPanel VerticalAlignment="Center">
       <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource S.Network}" Margin="0,0,0,10" />
-      <DockPanel><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Download}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding Down}" /></DockPanel>
-      <DockPanel Margin="0,8,0,0"><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Upload}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding Up}" /></DockPanel>
+      <DockPanel><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Upload}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding Up}" /></DockPanel>
+      <DockPanel Margin="0,8,0,0"><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Download}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding Down}" /></DockPanel>
     </StackPanel></Border>
   </UniformGrid>
 </UserControl>
