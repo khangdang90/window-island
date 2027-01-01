@@ -12,7 +12,7 @@ Assert (Test-Path $app) "có file chương trình"
 Assert ((Get-ItemProperty $run).DynamicIsland -eq "`"$app`"") "đăng ký khởi động cùng Windows"
 
 if ($Part -ne "real") {
-foreach ($state in "collapsed", "no-music", "peek", "alert", "media", "notes", "clock", "alarms", "stats", "shelf", "settings") {
+foreach ($state in "collapsed", "no-music", "peek", "alert", "media", "notes", "clock", "alarms", "stats", "usage", "shelf", "settings") {
     $p = Start-Process $app -ArgumentList "--demo $state" -PassThru
     Start-Sleep 3
     Assert (-not $p.HasExited) "demo $state chạy được"
@@ -121,6 +121,8 @@ MoveTo $center 600
 # Cài đè khi đang chạy
 Assert ((RunAndWait (Resolve-Path $Setup) "/VERYSILENT /SUPPRESSMSGBOXES" 180) -eq 0) "cài đè khi app đang chạy"
 Assert $p.HasExited "bản cũ đã tự đóng"
+$usage = (Get-Content "$data\usage.json" -Raw | ConvertFrom-Json).Days[0]
+Assert ($usage.Down -gt 1MB -and $usage.Up -gt 0) "đếm được data trong ngày (tải xuống $([int]($usage.Down / 1MB)) MB)"
 
 # Gỡ khi đang chạy; dữ liệu phải còn
 New-Item -ItemType Directory -Force $data | Out-Null

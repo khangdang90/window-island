@@ -25,7 +25,7 @@ public sealed partial class MainViewModel : ObservableObject
     public NotesViewModel Notes { get; }
     public ClockViewModel Clock { get; }
     public AlarmsViewModel Alarms { get; }
-    public StatsViewModel Stats { get; } = new();
+    public StatsViewModel Stats { get; }
     public ShelfViewModel Shelf { get; }
     public SettingsViewModel Settings { get; }
     public IReadOnlyList<TabInfo> Tabs { get; }
@@ -45,6 +45,7 @@ public sealed partial class MainViewModel : ObservableObject
         Notes = new(data);
         Clock = new(data);
         Alarms = new(data);
+        Stats = new(data);
         Shelf = new(data);
         Settings = new(data);
         Tabs =
@@ -115,7 +116,7 @@ public sealed partial class MainViewModel : ObservableObject
         TickVisible();
         if (IsDemo) return;
 
-        if (Settings.ShowNetwork || (State.Mode == IslandMode.Expanded && SelectedTab.Content == Stats)) Stats.Tick();
-        else Stats.Pause();
+        if (Settings.ShowNetwork || (State.Mode == IslandMode.Expanded && SelectedTab.Content == Stats)
+            || utc.Second % 10 == 0) Stats.Tick(); // không ai xem tốc độ thì 10 giây đo một lần, đủ để cộng data trong ngày
     }
 }

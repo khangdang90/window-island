@@ -10,7 +10,7 @@ namespace DynamicIsland.App;
 
 /// <summary>
 /// Chế độ "--demo &lt;trạng thái&gt;": mở island với dữ liệu mẫu trong thư mục tạm để chụp ảnh giao diện.
-/// Thêm ngôn ngữ (vi, en) và tên file PNG nếu muốn lưu ảnh rồi thoát. Trạng thái: collapsed, no-music, peek, alert hoặc tên một tab (media, notes, clock, alarms, stats, shelf, settings).
+/// Thêm ngôn ngữ (vi, en) và tên file PNG nếu muốn lưu ảnh rồi thoát. Trạng thái: collapsed, no-music, peek, alert hoặc tên một tab (media, notes, clock, alarms, stats, shelf, settings), usage là tab stats đang mở nhật ký data.
 /// </summary>
 internal static class Demo
 {
@@ -28,6 +28,8 @@ internal static class Demo
         data.Alarms.AddReminder(now.AddDays(1), english ? "Send noon report" : "Gửi báo cáo noon report");
         if (state == "alert") data.Alarms.AddReminder(now, english ? "Safety meeting before cargo work" : "Họp an toàn trước khi làm hàng");
         data.Tray.Add([@"C:\Demo\Stowage plan.pdf", @"C:\Demo\Checklist.xlsx", english ? @"C:\Demo\Hold photos" : @"C:\Demo\Ảnh hầm hàng"]);
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        for (var i = 0; i < 12; i++) data.Usage.Add(today.AddDays(-i), 1_310_000_000L * (i * 7 % 5 + 1) / 2, 96_000_000L * (i * 3 % 7 + 1));
         data.Settings.ShowMusic = state != "no-music";
         data.Settings.ShipOffsetMinutes = 8 * 60 + 30;
         return data;
@@ -46,6 +48,7 @@ internal static class Demo
     public static void Show(MainViewModel vm, IslandWindow window, string state)
     {
         if (state == "peek") vm.State.SetHover(true);
+        else if (state == "usage") { window.Open("stats"); vm.Stats.ToggleLogCommand.Execute(null); }
         else if (vm.Tabs.Any(t => t.Key == state)) window.Open(state);
     }
 

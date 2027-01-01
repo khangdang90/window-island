@@ -78,6 +78,9 @@
   <s:String x:Key="S.Network">Network</s:String>
   <s:String x:Key="S.Download">Download</s:String>
   <s:String x:Key="S.Upload">Upload</s:String>
+  <s:String x:Key="S.UsageLog">History</s:String>
+  <s:String x:Key="S.Speed">Speed</s:String>
+  <s:String x:Key="S.UsageEmpty">No earlier days yet.</s:String>
   <s:String x:Key="S.TrackPosition">Track position</s:String>
   <s:String x:Key="S.NothingPlaying">Nothing is playing</s:String>
   <s:String x:Key="S.Collapse">Collapse (Esc)</s:String>

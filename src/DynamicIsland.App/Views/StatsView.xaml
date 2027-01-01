@@ -5,6 +5,9 @@
   <UniformGrid Columns="2" Rows="2" Margin="-5">
     <UniformGrid.Resources>
       <Style x:Key="Number" TargetType="TextBlock"><Setter Property="FontSize" Value="28" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,6,0,8" /></Style>
+      <Style x:Key="Up" TargetType="TextBlock" BasedOn="{StaticResource Small}"><Setter Property="Foreground" Value="{StaticResource Blue}" /><Setter Property="TextAlignment" Value="Right" /></Style>
+      <Style x:Key="Down" TargetType="TextBlock" BasedOn="{StaticResource Up}"><Setter Property="Foreground" Value="{StaticResource Green}" /></Style>
+      <Style x:Key="Total" TargetType="TextBlock" BasedOn="{StaticResource Up}"><Setter Property="Foreground" Value="{StaticResource Text}" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
       <Style TargetType="Border" BasedOn="{StaticResource Card}"><Setter Property="Margin" Value="5" /><Setter Property="Padding" Value="18,12" /></Style>
     </UniformGrid.Resources>
     <Border><StackPanel VerticalAlignment="Center">
@@ -21,10 +24,56 @@
       <TextBlock Style="{StaticResource Number}" Text="{Binding BatteryText}" />
       <ProgressBar Value="{Binding BatteryLevel, Mode=OneWay}" Foreground="{StaticResource Fresh}" AutomationProperties.Name="{DynamicResource S.Battery}" />
     </StackPanel></Border>
-    <Border><StackPanel VerticalAlignment="Center">
-      <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource S.Network}" Margin="0,0,0,10" />
-      <DockPanel><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Upload}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding Up}" /></DockPanel>
-      <DockPanel Margin="0,8,0,0"><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Download}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding Down}" /></DockPanel>
-    </StackPanel></Border>
+    <Border Padding="18,10"><DockPanel>
+      <DockPanel DockPanel.Dock="Top">
+        <Button DockPanel.Dock="Right" Height="24" Padding="8,0" FontSize="12" Command="{Binding ToggleLogCommand}">
+          <Button.Style>
+            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+              <Setter Property="Content" Value="{DynamicResource S.UsageLog}" />
+              <Style.Triggers><DataTrigger Binding="{Binding ShowsLog}" Value="True"><Setter Property="Content" Value="{DynamicResource S.Speed}" /></DataTrigger></Style.Triggers>
+            </Style>
+          </Button.Style>
+        </Button>
+        <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource S.Network}" />
+      </DockPanel>
+      <Grid DockPanel.Dock="Top" Margin="0,10,0,6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="66" /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition Width="52" /></Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Today}" />
+        <TextBlock Grid.Column="1" Style="{StaticResource Up}" Text="{Binding Today.Up, StringFormat=↑ {0}}" />
+        <TextBlock Grid.Column="2" Style="{StaticResource Down}" Text="{Binding Today.Down, StringFormat=↓ {0}}" />
+        <TextBlock Grid.Column="3" Style="{StaticResource Total}" Text="{Binding Today.Total}" />
+      </Grid>
+      <Grid>
+        <StackPanel Visibility="{Binding ShowsLog, Converter={StaticResource Hide}}">
+          <DockPanel><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Upload}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding Up}" /></DockPanel>
+          <DockPanel Margin="0,2,0,0"><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Download}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding Down}" /></DockPanel>
+        </StackPanel>
+        <ScrollViewer Margin="0,0,-8,0" VerticalScrollBarVisibility="Visible" Visibility="{Binding ShowsLog, Converter={StaticResource Show}}" AutomationProperties.Name="{DynamicResource S.UsageLog}">
+          <Grid>
+            <TextBlock Text="{DynamicResource S.UsageEmpty}" TextWrapping="Wrap">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock" BasedOn="{StaticResource Small}">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers><DataTrigger Binding="{Binding Log.Count}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+            <ItemsControl ItemsSource="{Binding Log}" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="66" /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition Width="52" /></Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource Small}" Text="{Binding Day}" />
+                    <TextBlock Grid.Column="1" Style="{StaticResource Up}" Text="{Binding Up, StringFormat=↑ {0}}" />
+                    <TextBlock Grid.Column="2" Style="{StaticResource Down}" Text="{Binding Down, StringFormat=↓ {0}}" />
+                    <TextBlock Grid.Column="3" Style="{StaticResource Total}" Text="{Binding Total}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel></Border>
   </UniformGrid>
 </UserControl>

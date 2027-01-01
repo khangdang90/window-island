@@ -1,7 +1,7 @@
 ﻿; Tạo dist\WindowIsland-Setup.exe từ thư mục publish\.
-; Chạy: ISCC /DAppVersion=1.8.1 installer\setup.iss
+; Chạy: ISCC /DAppVersion=1.9.0 installer\setup.iss
 #ifndef AppVersion
-  #define AppVersion "1.8.1"
+  #define AppVersion "1.9.0"
 #endif
 
 [Setup]

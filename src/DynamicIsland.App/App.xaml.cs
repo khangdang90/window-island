@@ -155,6 +155,7 @@ public partial class App : Application
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
     {
         _vm?.Notes.Flush();
+        _vm?.Stats.Flush();
         IsQuitting = true; // không để cửa sổ chặn việc tắt máy
         base.OnSessionEnding(e);
     }
@@ -162,6 +163,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _vm?.Notes.Flush();
+        _vm?.Stats.Flush();
         _icon?.Dispose();
         _instance?.Dispose();
         base.OnExit(e);

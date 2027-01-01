@@ -35,7 +35,7 @@ dotnet publish src/DynamicIsland.App -c Release -r win-x64 --self-contained -p:D
 & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\setup.iss
 ```
 
-`--demo` nhận: `collapsed`, `no-music`, `peek`, `alert`, `media`, `notes`, `clock`, `alarms`, `stats`, `shelf`, `settings`. Đóng bằng Task Manager.
+`--demo` nhận: `collapsed`, `no-music`, `peek`, `alert`, `media`, `notes`, `clock`, `alarms`, `stats`, `usage`, `shelf`, `settings`. Đóng bằng Task Manager.
 
 **Phát hành bản mới:** tăng số phiên bản trong `Directory.Build.props` và `installer/setup.iss`, sửa `RELEASE-NOTES.md` và số phiên bản trong hai file README, rồi đưa lên nhánh `main`. GitHub Actions tự kiểm tra và đăng lên trang Releases.
 

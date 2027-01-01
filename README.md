@@ -1,4 +1,4 @@
-# Window Island 1.8.1
+# Window Island 1.9.0
 
 Viên thuốc nhỏ ở cạnh trên màn hình cho Windows 10/11: nhạc, ghi chú, đồng hồ LT/UTC/giờ tàu, hẹn giờ, thông số máy, khay file. Tác giả: KHANG DANG. ([English](README.en.md))
 
@@ -8,7 +8,7 @@ Viên thuốc nhỏ ở cạnh trên màn hình cho Windows 10/11: nhạc, ghi c
 
 ## Chạy
 
-Tải `WindowIsland-Setup-1.8.1.exe` ở trang **[Releases](../../releases/latest)** rồi mở. Chạy được trên Windows 10 (từ 1809) và Windows 11 bản 64-bit, không cần quyền admin, không cần cài thêm gì: .NET đã nằm sẵn trong bộ cài.
+Tải `WindowIsland-Setup-1.9.0.exe` ở trang **[Releases](../../releases/latest)** rồi mở. Chạy được trên Windows 10 (từ 1809) và Windows 11 bản 64-bit, không cần quyền admin, không cần cài thêm gì: .NET đã nằm sẵn trong bộ cài.
 
 Bộ cài chưa ký số nên Windows có thể hiện "Windows protected your PC": bấm **More info → Run anyway**.
 
@@ -25,6 +25,7 @@ Thoát: chuột phải vào icon ở khay hệ thống, chọn **Thoát**.
 | Giữ tạm file | Kéo file thả vào viên thuốc. Chỉ nhớ đường dẫn, không đụng tới file gốc |
 | Lấy lại đoạn đã copy | Tab **Khay file và clipboard**, bấm vào đoạn đó. 20 đoạn gần nhất, chỉ nằm trong RAM |
 | Bật / tắt tốc độ mạng, nhạc, nhớ clipboard | Tab **Cài đặt** |
+| Xem data đã dùng hôm nay và các ngày trước | Tab **Thông số máy**, ô **Mạng**, bấm **Nhật ký** |
 | Đổi ngôn ngữ | Tab **Cài đặt**, bấm `Tiếng Việt` / `English` |
 | Tự chạy khi bật máy | Tab **Cài đặt**, bật **Khởi động cùng Windows** |
 | Dời sang trái / phải, vào sát góc | Giữ chuột trái vào viên thuốc rồi kéo, hoặc tab **Cài đặt**, **Vị trí ngang** |
@@ -44,7 +45,7 @@ Chọn **Cập nhật và mở lại**: app đối chiếu mã SHA-256, tự cà
 
 ## Dữ liệu
 
-Nằm trong `%LOCALAPPDATA%\DynamicIsland`: `notes.json` (ghi chú), `alarms.json` (hẹn giờ, nhắc việc), `tray.json` (khay file), `settings.json` (cài đặt).
+Nằm trong `%LOCALAPPDATA%\DynamicIsland`: `notes.json` (ghi chú), `alarms.json` (hẹn giờ, nhắc việc), `tray.json` (khay file), `settings.json` (cài đặt), `usage.json` (lượng data theo ngày).
 
 Chuyển sang máy khác: cài app, thoát app ở cả hai máy, rồi copy các file trên sang. Gỡ app không xóa thư mục này.
 

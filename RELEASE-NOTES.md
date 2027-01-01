@@ -1,17 +1,15 @@
-**Windows 10 (1809+) and Windows 11, 64-bit.** Download `WindowIsland-Setup-1.8.1.exe` below and run it. No admin rights needed.
+**Windows 10 (1809+) and Windows 11, 64-bit.** Download `WindowIsland-Setup-1.9.0.exe` below and run it. No admin rights needed.
 
 The installer is not code-signed, so Windows may show "Windows protected your PC": choose **More info → Run anyway**.
 
 New in this version
-- Left, Center and Right buttons in Settings move the island straight to an edge or back to the middle.
-- The calendar shows Vietnamese lunar dates. Hover over a day for the full lunar date.
-- Download speed is now below upload speed.
+- The Network card shows how much data you used today (upload, download and total). Press **History** to see earlier days.
+- Data is counted while the app is running and includes traffic on your local network. Up to 366 days are kept, on your PC only.
 
 ---
 
-Tải `WindowIsland-Setup-1.8.1.exe` bên dưới rồi chạy, không cần quyền admin. Nếu Windows cảnh báo, bấm **More info → Run anyway**.
+Tải `WindowIsland-Setup-1.9.0.exe` bên dưới rồi chạy, không cần quyền admin. Nếu Windows cảnh báo, bấm **More info → Run anyway**.
 
 Mới trong bản này
-- Cài đặt có nút Trái, Giữa, Phải để đưa island thẳng vào mép hoặc về giữa.
-- Lịch có thêm ngày âm Việt Nam. Rê chuột vào một ngày để xem đủ ngày, tháng, năm âm.
-- Tốc độ tải xuống nằm dưới tốc độ tải lên.
+- Ô Mạng hiện lượng data đã dùng trong ngày (tải lên, tải xuống, tổng). Bấm **Nhật ký** để xem các ngày trước.
+- Data được đếm khi app đang chạy, tính cả lưu lượng trong mạng nội bộ. Giữ tối đa 366 ngày, chỉ lưu trên máy bạn.

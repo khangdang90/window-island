@@ -78,6 +78,9 @@
   <s:String x:Key="S.Network">Mạng</s:String>
   <s:String x:Key="S.Download">Tải xuống</s:String>
   <s:String x:Key="S.Upload">Tải lên</s:String>
+  <s:String x:Key="S.UsageLog">Nhật ký</s:String>
+  <s:String x:Key="S.Speed">Tốc độ</s:String>
+  <s:String x:Key="S.UsageEmpty">Chưa có ngày nào trước hôm nay.</s:String>
   <s:String x:Key="S.TrackPosition">Vị trí bài hát</s:String>
   <s:String x:Key="S.NothingPlaying">Chưa có nhạc đang phát</s:String>
   <s:String x:Key="S.Collapse">Thu gọn (Esc)</s:String>

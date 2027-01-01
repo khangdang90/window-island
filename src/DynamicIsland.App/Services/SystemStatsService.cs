@@ -5,7 +5,8 @@ namespace DynamicIsland.App.Services;
 
 public sealed record SystemStats(
     double CpuPercent, double MemoryPercent, double MemoryUsedGb, double MemoryTotalGb,
-    double DownBytesPerSecond, double UpBytesPerSecond);
+    double DownBytesPerSecond, double UpBytesPerSecond,
+    long DownBytes = 0, long UpBytes = 0);
 
 /// <param name="Percent">null khi máy không có pin.</param>
 public readonly record struct Battery(int? Percent, bool Charging);
@@ -18,9 +19,6 @@ internal sealed class SystemStatsService
     private List<NetworkInterface> _adapters = [];
     private long _networkTick, _adaptersTick;
 
-    /// <summary>Quên số đo cũ để không tính trung bình qua khoảng thời gian không đo.</summary>
-    public void Reset() { _cpu = null; _bytes.Clear(); }
-
     public SystemStats Read()
     {
         double cpu = 0;
@@ -31,12 +29,13 @@ internal sealed class SystemStatsService
             cpu = Math.Clamp(100.0 * (1 - (double)(idle - c.Idle) / (total - c.Total)), 0, 100);
         _cpu = (idle, total);
 
-        var (down, up) = ReadNetwork();
+        var (down, up, seconds) = ReadNetwork();
 
         var memory = new Native.MemoryStatus { Length = (uint)Marshal.SizeOf<Native.MemoryStatus>() };
         Native.GlobalMemoryStatusEx(ref memory);
         const double gb = 1024.0 * 1024 * 1024;
-        return new SystemStats(cpu, memory.Load, (memory.TotalPhys - memory.AvailPhys) / gb, memory.TotalPhys / gb, down, up);
+        return new SystemStats(cpu, memory.Load, (memory.TotalPhys - memory.AvailPhys) / gb, memory.TotalPhys / gb,
+            seconds > 0 ? down / seconds : 0, seconds > 0 ? up / seconds : 0, down, up);
     }
 
     public static Battery ReadBattery()
@@ -50,7 +49,7 @@ internal sealed class SystemStatsService
     /// Tính riêng từng card rồi mới cộng: card vừa cắm hoặc VPN vừa bật mang theo tổng số byte cũ,
     /// nếu cộng dồn trước sẽ hiện ra một cú nhảy tốc độ không có thật.
     /// </summary>
-    private (double Down, double Up) ReadNetwork()
+    private (long Down, long Up, double Seconds) ReadNetwork()
     {
         var tick = Environment.TickCount64;
         if (_adapters.Count == 0 || tick - _adaptersTick > 5000)
@@ -83,7 +82,7 @@ internal sealed class SystemStatsService
         foreach (var (id, value) in current) _bytes[id] = value;
         var seconds = (tick - _networkTick) / 1000.0;
         _networkTick = tick;
-        return seconds > 0 ? (down / seconds, up / seconds) : default;
+        return (down, up, seconds);
     }
 
     private static List<NetworkInterface> FindAdapters()
