@@ -41,7 +41,6 @@ internal static class Demo
             true, true, true, false, TimeSpan.FromSeconds(83), TimeSpan.FromSeconds(214), 1, DateTimeOffset.Now));
         vm.Stats.Show(new SystemStats(23, 61, 9.7, 15.9, 1_340_000, 86_000, Hardware: new(17, 62, 48)));
         vm.Stats.Show(new Battery(78, true));
-        vm.Stats.ShowPowerMode();
         vm.Shelf.AddClip("ETA pilot station 0600 LT");
         vm.Shelf.AddClip(english ? "Longer text is shown\non a single line so it stays readable" : "Đoạn văn bản dài hơn\nđược gộp lại thành một dòng để dễ nhìn");
     }

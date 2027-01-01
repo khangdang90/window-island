@@ -29,19 +29,9 @@
     <Grid Grid.Row="1">
       <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*" /><ColumnDefinition /><ColumnDefinition Width="280" /></Grid.ColumnDefinitions>
       <Border><StackPanel VerticalAlignment="Center" Background="Transparent" ToolTip="{DynamicResource S.HeatHint}">
-        <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource S.Heat}" Margin="0,0,0,6" />
+        <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource S.Heat}" Margin="0,0,0,10" />
         <DockPanel><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Machine}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding MachineHeat}" /></DockPanel>
-        <DockPanel><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Processor}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding ProcessorHeat}" /></DockPanel>
-        <StackPanel Margin="0,8,0,0" Background="Transparent" ToolTip="{DynamicResource S.PowerModeHint}" Visibility="{Binding HasPowerMode, Converter={StaticResource Show}}">
-          <TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.PowerModeName}" />
-          <Border Style="{x:Null}" Background="{StaticResource Raised}" CornerRadius="10" Height="26" Margin="-4,5,-4,0">
-            <UniformGrid Columns="3">
-              <RadioButton Style="{StaticResource Segment}" GroupName="PowerMode" FontSize="12" Content="{DynamicResource S.ModeAuto}" IsChecked="{Binding IsAuto}" />
-              <RadioButton Style="{StaticResource Segment}" GroupName="PowerMode" FontSize="12" Content="{DynamicResource S.ModeQuiet}" IsChecked="{Binding IsQuiet}" />
-              <RadioButton Style="{StaticResource Segment}" GroupName="PowerMode" FontSize="12" Content="{DynamicResource S.ModeStrong}" IsChecked="{Binding IsStrong}" />
-            </UniformGrid>
-          </Border>
-        </StackPanel>
+        <DockPanel Margin="0,4,0,0"><TextBlock Style="{StaticResource Small}" Text="{DynamicResource S.Processor}" VerticalAlignment="Center" /><TextBlock TextAlignment="Right" FontSize="18" FontWeight="SemiBold" Text="{Binding ProcessorHeat}" /></DockPanel>
       </StackPanel></Border>
       <Border Grid.Column="1"><StackPanel VerticalAlignment="Center">
         <TextBlock Style="{StaticResource Heading}" Text="{DynamicResource S.Battery}" />

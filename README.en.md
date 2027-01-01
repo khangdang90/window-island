@@ -8,7 +8,7 @@ A small pill at the top of your screen for Windows 10/11: music controls, notes,
 
 ## Install
 
-Download `WindowIsland-Setup-1.10.0.exe` from **[Releases](../../releases/latest)** and run it. Windows 10 (1809+) or Windows 11, 64-bit. No admin rights needed. The installer is not code-signed, so if Windows warns you choose **More info → Run anyway**.
+Download `WindowIsland-Setup-1.10.1.exe` from **[Releases](../../releases/latest)** and run it. Windows 10 (1809+) or Windows 11, 64-bit. No admin rights needed. The installer is not code-signed, so if Windows warns you choose **More info → Run anyway**.
 
 ## Use
 

@@ -16,7 +16,6 @@ public sealed partial class StatsViewModel : ObservableObject
     private Battery _battery;
     private SystemStats? _stats;
     private Hardware? _hardware;
-    private Guid? _mode;
     private bool _unsaved;
     private long _savedTick = Environment.TickCount64;
 
@@ -40,27 +39,6 @@ public sealed partial class StatsViewModel : ObservableObject
     [ObservableProperty] public partial bool ShowsLog { get; private set; }
     /// <summary>Các ngày trước hôm nay, mới nhất đứng đầu.</summary>
     [ObservableProperty] public partial IReadOnlyList<UsageRow> Log { get; private set; } = [];
-
-    public bool HasPowerMode => _mode is not null;
-    public bool IsAuto { get => _mode == PowerMode.Auto; set { if (value) SetMode(PowerMode.Auto); } }
-    public bool IsQuiet { get => _mode == PowerMode.Quiet; set { if (value) SetMode(PowerMode.Quiet); } }
-    public bool IsStrong { get => _mode == PowerMode.Strong; set { if (value) SetMode(PowerMode.Strong); } }
-
-    private void SetMode(Guid mode)
-    {
-        PowerMode.Set(mode);
-        ShowPowerMode();
-    }
-
-    /// <summary>Đọc lại từ Windows, vì người dùng có thể đổi trong Settings hoặc máy không nhận mức vừa chọn.</summary>
-    internal void ShowPowerMode()
-    {
-        _mode = PowerMode.Read();
-        OnPropertyChanged(nameof(HasPowerMode));
-        OnPropertyChanged(nameof(IsAuto));
-        OnPropertyChanged(nameof(IsQuiet));
-        OnPropertyChanged(nameof(IsStrong));
-    }
 
     internal StatsViewModel(AppData data)
     {
@@ -117,7 +95,6 @@ public sealed partial class StatsViewModel : ObservableObject
     {
         if (_reading) return;
         _reading = true;
-        if (withHardware) ShowPowerMode();
         try
         {
             var stats = await Task.Run(() => _service.Read(withHardware));

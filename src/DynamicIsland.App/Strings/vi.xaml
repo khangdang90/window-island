@@ -79,11 +79,6 @@
   <s:String x:Key="S.Machine">Máy</s:String>
   <s:String x:Key="S.Processor">Bộ xử lý</s:String>
   <s:String x:Key="S.HeatHint">Máy: trung bình các cảm biến trong thân máy. Bộ xử lý: cảm biến nóng nhất, là số ước lượng.</s:String>
-  <s:String x:Key="S.PowerModeName">Quạt &amp; hiệu năng</s:String>
-  <s:String x:Key="S.ModeAuto">Auto</s:String>
-  <s:String x:Key="S.ModeQuiet">Êm</s:String>
-  <s:String x:Key="S.ModeStrong">Mạnh</s:String>
-  <s:String x:Key="S.PowerModeHint">Đổi Power mode của Windows cho cả máy. Auto: máy tự cân bằng. Êm: tiết kiệm điện, máy mát và quạt ít chạy hơn. Mạnh: hiệu năng cao, quạt có thể chạy nhiều hơn.</s:String>
   <s:String x:Key="S.Network">Mạng</s:String>
   <s:String x:Key="S.Download">Tải xuống</s:String>
   <s:String x:Key="S.Upload">Tải lên</s:String>

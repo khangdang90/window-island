@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <Authors>Khang Dang</Authors>
-    <Version>1.10.0</Version>
+    <Version>1.10.1</Version>
     <Copyright>Copyright (c) 2026 Khang Dang</Copyright>
     <!-- Nơi nút Cập nhật tìm bản mới. Đổi tên repo thì sửa một dòng này. -->
     <Repository>khangdang90/window-island</Repository>
