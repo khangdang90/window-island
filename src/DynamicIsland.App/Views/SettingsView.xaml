@@ -4,28 +4,6 @@
              xmlns:vm="clr-namespace:DynamicIsland.App.ViewModels">
   <UserControl.Resources>
     <Style x:Key="Row" TargetType="DockPanel"><Setter Property="Height" Value="33" /></Style>
-    <Style x:Key="Segment" TargetType="RadioButton">
-      <Setter Property="Foreground" Value="{StaticResource Muted}" />
-      <Setter Property="Cursor" Value="Hand" />
-      <Setter Property="GroupName" Value="Language" />
-      <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Box" Width="84" Background="Transparent" CornerRadius="10">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Box" Property="Background" Value="{StaticResource Accent}" />
-                <Setter Property="Foreground" Value="{StaticResource Ink}" />
-                <Setter Property="FontWeight" Value="SemiBold" />
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
     <Style x:Key="Label" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center" /></Style>
   </UserControl.Resources>
   <DockPanel>
@@ -54,8 +32,8 @@
           <Border DockPanel.Dock="Right" Background="{StaticResource Raised}" CornerRadius="10" Height="28" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal">
               <!-- Tên ngôn ngữ luôn viết bằng chính ngôn ngữ đó để ai cũng nhận ra. -->
-              <RadioButton Style="{StaticResource Segment}" Content="Tiếng Việt" IsChecked="{Binding IsVietnamese}" />
-              <RadioButton Style="{StaticResource Segment}" Content="English" IsChecked="{Binding IsEnglish}" />
+              <RadioButton Style="{StaticResource Segment}" GroupName="Language" Width="84" Content="Tiếng Việt" IsChecked="{Binding IsVietnamese}" />
+              <RadioButton Style="{StaticResource Segment}" GroupName="Language" Width="84" Content="English" IsChecked="{Binding IsEnglish}" />
             </StackPanel>
           </Border>
           <TextBlock Style="{StaticResource Label}" Text="{DynamicResource S.Language}" />

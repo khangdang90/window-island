@@ -15,11 +15,17 @@ public sealed partial class StatsViewModel : ObservableObject
     private bool _reading;
     private Battery _battery;
     private SystemStats? _stats;
+    private Hardware? _hardware;
+    private Guid? _mode;
     private bool _unsaved;
     private long _savedTick = Environment.TickCount64;
 
     [ObservableProperty] public partial double Cpu { get; private set; }
     [ObservableProperty] public partial string CpuText { get; private set; } = "…";
+    [ObservableProperty] public partial double Gpu { get; private set; }
+    [ObservableProperty] public partial string GpuText { get; private set; } = "…";
+    [ObservableProperty] public partial string MachineHeat { get; private set; } = "…";
+    [ObservableProperty] public partial string ProcessorHeat { get; private set; } = "…";
     [ObservableProperty] public partial double Memory { get; private set; }
     [ObservableProperty] public partial string MemoryText { get; private set; } = "…";
     [ObservableProperty] public partial string MemoryDetail { get; private set; } = "";
@@ -34,6 +40,27 @@ public sealed partial class StatsViewModel : ObservableObject
     [ObservableProperty] public partial bool ShowsLog { get; private set; }
     /// <summary>Các ngày trước hôm nay, mới nhất đứng đầu.</summary>
     [ObservableProperty] public partial IReadOnlyList<UsageRow> Log { get; private set; } = [];
+
+    public bool HasPowerMode => _mode is not null;
+    public bool IsAuto { get => _mode == PowerMode.Auto; set { if (value) SetMode(PowerMode.Auto); } }
+    public bool IsQuiet { get => _mode == PowerMode.Quiet; set { if (value) SetMode(PowerMode.Quiet); } }
+    public bool IsStrong { get => _mode == PowerMode.Strong; set { if (value) SetMode(PowerMode.Strong); } }
+
+    private void SetMode(Guid mode)
+    {
+        PowerMode.Set(mode);
+        ShowPowerMode();
+    }
+
+    /// <summary>Đọc lại từ Windows, vì người dùng có thể đổi trong Settings hoặc máy không nhận mức vừa chọn.</summary>
+    internal void ShowPowerMode()
+    {
+        _mode = PowerMode.Read();
+        OnPropertyChanged(nameof(HasPowerMode));
+        OnPropertyChanged(nameof(IsAuto));
+        OnPropertyChanged(nameof(IsQuiet));
+        OnPropertyChanged(nameof(IsStrong));
+    }
 
     internal StatsViewModel(AppData data)
     {
@@ -81,17 +108,19 @@ public sealed partial class StatsViewModel : ObservableObject
     {
         Show(_battery);
         if (_stats is not null) Show(_stats);
+        if (_hardware is not null) Show(_hardware);
         ShowUsage();
     }
 
     /// <summary>Đọc danh sách card mạng có thể mất vài chục ms nên chạy ở luồng nền.</summary>
-    public async void Tick()
+    public async void Tick(bool withHardware)
     {
         if (_reading) return;
         _reading = true;
+        if (withHardware) ShowPowerMode();
         try
         {
-            var stats = await Task.Run(_service.Read);
+            var stats = await Task.Run(() => _service.Read(withHardware));
             Show(stats);
             _data.Usage.Add(DateOnly.FromDateTime(DateTime.Now), stats.DownBytes, stats.UpBytes);
             _unsaved |= stats.DownBytes + stats.UpBytes > 0;
@@ -102,11 +131,21 @@ public sealed partial class StatsViewModel : ObservableObject
         finally { _reading = false; }
     }
 
+    private void Show(Hardware hardware)
+    {
+        _hardware = hardware;
+        Gpu = (hardware.GpuPercent ?? 0) / 100;
+        GpuText = hardware.GpuPercent is { } gpu ? $"{gpu:0}%" : Lang.T("None");
+        MachineHeat = hardware.MachineCelsius is { } machine ? $"{machine:0}°C" : Lang.T("None");
+        ProcessorHeat = hardware.ProcessorCelsius is { } processor ? $"≈ {processor:0}°C" : Lang.T("None");
+    }
+
     internal void Show(SystemStats stats)
     {
         _stats = stats;
         Cpu = stats.CpuPercent / 100;
         CpuText = $"{stats.CpuPercent:0}%";
+        if (stats.Hardware is not null) Show(stats.Hardware);
         Memory = stats.MemoryPercent / 100;
         MemoryText = $"{stats.MemoryPercent:0}%";
         MemoryDetail = string.Create(Lang.Numbers, $"{stats.MemoryUsedGb:0.0} / {stats.MemoryTotalGb:0.0} GB");

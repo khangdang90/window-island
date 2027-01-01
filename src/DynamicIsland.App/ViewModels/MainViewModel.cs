@@ -116,7 +116,7 @@ public sealed partial class MainViewModel : ObservableObject
         TickVisible();
         if (IsDemo) return;
 
-        if (Settings.ShowNetwork || (State.Mode == IslandMode.Expanded && SelectedTab.Content == Stats)
-            || utc.Second % 10 == 0) Stats.Tick(); // không ai xem tốc độ thì 10 giây đo một lần, đủ để cộng data trong ngày
+        var watching = State.Mode == IslandMode.Expanded && SelectedTab.Content == Stats;
+        if (Settings.ShowNetwork || watching || utc.Second % 10 == 0) Stats.Tick(watching); // không ai xem tốc độ thì 10 giây đo một lần, đủ để cộng data trong ngày
     }
 }

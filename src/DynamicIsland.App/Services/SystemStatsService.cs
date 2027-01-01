@@ -6,7 +6,7 @@ namespace DynamicIsland.App.Services;
 public sealed record SystemStats(
     double CpuPercent, double MemoryPercent, double MemoryUsedGb, double MemoryTotalGb,
     double DownBytesPerSecond, double UpBytesPerSecond,
-    long DownBytes = 0, long UpBytes = 0);
+    long DownBytes = 0, long UpBytes = 0, Hardware? Hardware = null);
 
 /// <param name="Percent">null khi máy không có pin.</param>
 public readonly record struct Battery(int? Percent, bool Charging);
@@ -14,13 +14,19 @@ public readonly record struct Battery(int? Percent, bool Charging);
 /// <summary>Đo CPU và mạng bằng hiệu số giữa hai lần gọi, nên lần gọi đầu tiên cho kết quả 0.</summary>
 internal sealed class SystemStatsService
 {
+    private readonly HardwareCounters _hardware = new();
     private (long Idle, long Total)? _cpu;
     private readonly Dictionary<string, (long Down, long Up)> _bytes = [];
     private List<NetworkInterface> _adapters = [];
     private long _networkTick, _adaptersTick;
 
-    public SystemStats Read()
+    /// <param name="withHardware">Đọc cả GPU và nhiệt độ. Tốn hơn các số khác nên chỉ đọc khi có người xem.</param>
+    public SystemStats Read(bool withHardware)
     {
+        Hardware? hardware = null;
+        if (withHardware) hardware = _hardware.Read();
+        else _hardware.Close();
+
         double cpu = 0;
 
         Native.GetSystemTimes(out var idle, out var kernel, out var user);
@@ -35,7 +41,7 @@ internal sealed class SystemStatsService
         Native.GlobalMemoryStatusEx(ref memory);
         const double gb = 1024.0 * 1024 * 1024;
         return new SystemStats(cpu, memory.Load, (memory.TotalPhys - memory.AvailPhys) / gb, memory.TotalPhys / gb,
-            seconds > 0 ? down / seconds : 0, seconds > 0 ? up / seconds : 0, down, up);
+            seconds > 0 ? down / seconds : 0, seconds > 0 ? up / seconds : 0, down, up, hardware);
     }
 
     public static Battery ReadBattery()

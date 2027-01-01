@@ -75,6 +75,15 @@
   <s:String x:Key="S.Today">Today</s:String>
   <s:String x:Key="S.Lunar">Lunar date</s:String>
   <s:String x:Key="S.LunarLeap">Lunar date (leap month)</s:String>
+  <s:String x:Key="S.Heat">Temperature</s:String>
+  <s:String x:Key="S.Machine">Machine</s:String>
+  <s:String x:Key="S.Processor">Processor</s:String>
+  <s:String x:Key="S.HeatHint">Machine: average of the sensors inside the PC. Processor: the hottest sensor, an estimate.</s:String>
+  <s:String x:Key="S.PowerModeName">Fan &amp; performance</s:String>
+  <s:String x:Key="S.ModeAuto">Auto</s:String>
+  <s:String x:Key="S.ModeQuiet">Quiet</s:String>
+  <s:String x:Key="S.ModeStrong">Max</s:String>
+  <s:String x:Key="S.PowerModeHint">Changes the Windows power mode for the whole PC. Auto: balanced. Quiet: saves power, cooler, less fan. Max: best performance, the fan may run more.</s:String>
   <s:String x:Key="S.Network">Network</s:String>
   <s:String x:Key="S.Download">Download</s:String>
   <s:String x:Key="S.Upload">Upload</s:String>

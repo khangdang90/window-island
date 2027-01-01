@@ -1,4 +1,4 @@
-# Window Island 1.9.0
+# Window Island 1.10.0
 
 Viên thuốc nhỏ ở cạnh trên màn hình cho Windows 10/11: nhạc, ghi chú, đồng hồ LT/UTC/giờ tàu, hẹn giờ, thông số máy, khay file. Tác giả: KHANG DANG. ([English](README.en.md))
 
@@ -8,7 +8,7 @@ Viên thuốc nhỏ ở cạnh trên màn hình cho Windows 10/11: nhạc, ghi c
 
 ## Chạy
 
-Tải `WindowIsland-Setup-1.9.0.exe` ở trang **[Releases](../../releases/latest)** rồi mở. Chạy được trên Windows 10 (từ 1809) và Windows 11 bản 64-bit, không cần quyền admin, không cần cài thêm gì: .NET đã nằm sẵn trong bộ cài.
+Tải `WindowIsland-Setup-1.10.0.exe` ở trang **[Releases](../../releases/latest)** rồi mở. Chạy được trên Windows 10 (từ 1809) và Windows 11 bản 64-bit, không cần quyền admin, không cần cài thêm gì: .NET đã nằm sẵn trong bộ cài.
 
 Bộ cài chưa ký số nên Windows có thể hiện "Windows protected your PC": bấm **More info → Run anyway**.
 
