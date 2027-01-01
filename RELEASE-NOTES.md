@@ -1,13 +1,19 @@
-**Windows 10 (1809+) and Windows 11, 64-bit.** Download `WindowIsland-Setup-1.10.1.exe` below and run it. No admin rights needed.
+**Windows 10 (1809+) and Windows 11, 64-bit.** Download `WindowIsland-Setup-1.10.2.exe` below and run it. No admin rights needed.
 
 The installer is not code-signed, so Windows may show "Windows protected your PC": choose **More info → Run anyway**.
 
 New in this version
-- Removed the Auto / Quiet / Max buttons: they changed the Windows power mode, not the fan, which was confusing. Temperatures stay. If you left it on Quiet or Max, change it back in Windows Settings, Power & battery.
+- Safer when the music app closes while the island is switching to another one.
+- Data used in the last seconds before quitting is now counted.
+- Old setup files left in the temporary folder by the Update button are deleted.
+- Slightly lighter when the data history is long.
 
 ---
 
-Tải `WindowIsland-Setup-1.10.1.exe` bên dưới rồi chạy, không cần quyền admin. Nếu Windows cảnh báo, bấm **More info → Run anyway**.
+Tải `WindowIsland-Setup-1.10.2.exe` bên dưới rồi chạy, không cần quyền admin. Nếu Windows cảnh báo, bấm **More info → Run anyway**.
 
 Mới trong bản này
-- Bỏ ba nút Auto / Êm / Mạnh: chúng đổi chế độ nguồn của Windows chứ không chỉnh quạt nên dễ hiểu nhầm. Vẫn giữ số nhiệt độ. Nếu bạn đang để Êm hoặc Mạnh, đổi lại trong Settings của Windows, mục Power & battery.
+- Chạy chắc hơn khi app nhạc đóng đúng lúc island đang chuyển sang nguồn nhạc khác.
+- Đếm đủ cả data dùng trong vài giây cuối trước khi thoát.
+- Tự xóa file cài cũ mà nút Cập nhật để lại trong thư mục tạm.
+- Nhẹ hơn một chút khi nhật ký data đã dài.

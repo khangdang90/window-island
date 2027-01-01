@@ -17,6 +17,7 @@ public sealed partial class StatsViewModel : ObservableObject
     private SystemStats? _stats;
     private Hardware? _hardware;
     private bool _unsaved;
+    private DateOnly _logDay;
     private long _savedTick = Environment.TickCount64;
 
     [ObservableProperty] public partial double Cpu { get; private set; }
@@ -47,25 +48,36 @@ public sealed partial class StatsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ToggleLog()
-    {
-        ShowUsage();
-        ShowsLog = !ShowsLog;
-    }
+    private void ToggleLog() => ShowsLog = !ShowsLog;
 
     private void ShowUsage()
     {
         var today = DateOnly.FromDateTime(DateTime.Now);
         Today = Row(_data.Usage.On(today));
-        var log = _data.Usage.Days.Where(d => d.Day < today).Select(Row).ToList();
-        if (!log.SequenceEqual(Log)) Log = log; // giữ nguyên danh sách để không mất chỗ đang cuộn
+        if (today == _logDay) return; // các ngày trước chỉ đổi khi sang ngày mới
+        _logDay = today;
+        Log = [.. _data.Usage.Days.Where(d => d.Day < today).Select(Row)];
     }
 
     private static UsageRow Row(DayUsage usage) =>
         new(Texts.ShortDay(usage.Day.ToDateTime(default)), Texts.Size(usage.Up), Texts.Size(usage.Down), Texts.Size(usage.Up + usage.Down));
 
-    /// <summary>Lưu lượng data vừa đếm. Gọi khi thoát app; lúc đang chạy thì 5 phút mới lưu một lần để đỡ ghi đĩa.</summary>
-    public void Flush()
+    /// <summary>Gọi khi thoát app: đếm nốt phần data từ lần đo trước rồi lưu.</summary>
+    public void Finish()
+    {
+        try { if (!_reading) Count(_service.Read(withHardware: false)); }
+        catch (System.Net.NetworkInformation.NetworkInformationException) { /* card mạng vừa bị rút thì lưu phần đã đếm */ }
+        Flush();
+    }
+
+    private void Count(SystemStats stats)
+    {
+        _data.Usage.Add(DateOnly.FromDateTime(DateTime.Now), stats.DownBytes, stats.UpBytes);
+        _unsaved |= stats.DownBytes + stats.UpBytes > 0;
+    }
+
+    /// <summary>Lưu lượng data vừa đếm. Lúc đang chạy thì 5 phút mới lưu một lần để đỡ ghi đĩa.</summary>
+    private void Flush()
     {
         _savedTick = Environment.TickCount64;
         if (_unsaved && _data.SaveUsage()) _unsaved = false;
@@ -87,6 +99,7 @@ public sealed partial class StatsViewModel : ObservableObject
         Show(_battery);
         if (_stats is not null) Show(_stats);
         if (_hardware is not null) Show(_hardware);
+        _logDay = default; // số trong nhật ký viết theo ngôn ngữ nên phải dựng lại
         ShowUsage();
     }
 
@@ -99,8 +112,7 @@ public sealed partial class StatsViewModel : ObservableObject
         {
             var stats = await Task.Run(() => _service.Read(withHardware));
             Show(stats);
-            _data.Usage.Add(DateOnly.FromDateTime(DateTime.Now), stats.DownBytes, stats.UpBytes);
-            _unsaved |= stats.DownBytes + stats.UpBytes > 0;
+            Count(stats);
             ShowUsage();
             if (Environment.TickCount64 - _savedTick > SaveEveryMs) Flush();
         }

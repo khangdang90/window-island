@@ -42,21 +42,30 @@ internal sealed class MediaService(Dispatcher dispatcher)
 
     private void Attach()
     {
-        if (_session is not null)
+        try
         {
-            _session.MediaPropertiesChanged -= OnMediaChanged;
-            _session.PlaybackInfoChanged -= OnPlaybackChanged;
-            _session.TimelinePropertiesChanged -= OnTimelineChanged;
+            if (_session is not null)
+            {
+                _session.MediaPropertiesChanged -= OnMediaChanged;
+                _session.PlaybackInfoChanged -= OnPlaybackChanged;
+                _session.TimelinePropertiesChanged -= OnTimelineChanged;
+            }
         }
+        catch (Exception e) when (IsSessionGone(e)) { /* app cũ đã đóng thì không còn gì để gỡ */ }
 
-        _session = _manager!.GetCurrentSession();
+        _session = null;
         _cover = null;
-        if (_session is not null)
+        try
         {
-            _session.MediaPropertiesChanged += OnMediaChanged;
-            _session.PlaybackInfoChanged += OnPlaybackChanged;
-            _session.TimelinePropertiesChanged += OnTimelineChanged;
+            _session = _manager!.GetCurrentSession();
+            if (_session is not null)
+            {
+                _session.MediaPropertiesChanged += OnMediaChanged;
+                _session.PlaybackInfoChanged += OnPlaybackChanged;
+                _session.TimelinePropertiesChanged += OnTimelineChanged;
+            }
         }
+        catch (Exception e) when (IsSessionGone(e)) { _session = null; } // chờ Windows báo nguồn nhạc kế tiếp
         QueueRefresh();
     }
 

@@ -77,6 +77,7 @@ public partial class App : Application
         Listen(_openEvent, () => _window.Open());
         Listen(_quitEvent, Quit);
         StartMedia(media, _vm);
+        Task.Run(UpdateService.DeleteOldDownloads);
     }
 
     private static async void StartMedia(MediaService media, MainViewModel vm)
@@ -155,7 +156,7 @@ public partial class App : Application
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
     {
         _vm?.Notes.Flush();
-        _vm?.Stats.Flush();
+        _vm?.Stats.Finish();
         IsQuitting = true; // không để cửa sổ chặn việc tắt máy
         base.OnSessionEnding(e);
     }
@@ -163,7 +164,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _vm?.Notes.Flush();
-        _vm?.Stats.Flush();
+        _vm?.Stats.Finish();
         _icon?.Dispose();
         _instance?.Dispose();
         base.OnExit(e);

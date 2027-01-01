@@ -14,6 +14,7 @@ internal static class UpdateService
     // Hai địa chỉ nằm trong Directory.Build.props; lúc thử nghiệm máy build thay bằng máy chủ của nó.
     private static readonly string Feed = Metadata("UpdateFeed");
     private static readonly string Downloads = Metadata("UpdateDownloads");
+    private const string TempPrefix = "dynamic-island-update-";
     private static readonly TimeSpan Stalled = TimeSpan.FromSeconds(60);
 
     private static readonly HttpClient Http = CreateClient();
@@ -52,7 +53,7 @@ internal static class UpdateService
     /// <summary>Tải hoặc chép bộ cài về máy, đối chiếu SHA-256 rồi mới chạy. Bộ cài tự đóng app này và mở bản mới.</summary>
     public static async Task InstallAsync(AppRelease release, IProgress<int> progress)
     {
-        var folder = Directory.CreateTempSubdirectory("dynamic-island-update-").FullName;
+        var folder = Directory.CreateTempSubdirectory(TempPrefix).FullName;
         var setup = Path.Combine(folder, AppRelease.FileName);
         if (release.IsFile) await Task.Run(() => File.Copy(release.Location, setup)); // chép ra trước để rút USB giữa chừng không sao
         else await DownloadAsync(release.Location, setup, progress);
@@ -62,6 +63,16 @@ internal static class UpdateService
 
         // !startup: giữ nguyên lựa chọn "Khởi động cùng Windows" hiện tại, không bật lại theo lần cài trước.
         Process.Start(new ProcessStartInfo(setup, "/SILENT /SUPPRESSMSGBOXES /MERGETASKS=!startup /OPEN=1") { UseShellExecute = true });
+    }
+
+    /// <summary>Xóa bộ cài của những lần cập nhật trước. Bộ cài còn đang chạy thì bị khóa, để lần mở app sau xóa.</summary>
+    public static void DeleteOldDownloads()
+    {
+        foreach (var folder in Directory.GetDirectories(Path.GetTempPath(), TempPrefix + "*"))
+        {
+            try { Directory.Delete(folder, recursive: true); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        }
     }
 
     private static async Task DownloadAsync(string url, string path, IProgress<int> progress)
